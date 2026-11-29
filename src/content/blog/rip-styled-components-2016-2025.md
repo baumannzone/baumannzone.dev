@@ -5,6 +5,9 @@ pubDate: 2025-04-14
 tags:
   - JavaScript
   - Tools
+relatedPosts:
+  - "creando-un-clon-de-hacker-news-con-alpinejs-y-tailwind-css"
+  - "bordes-con-degradado-css"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=RIP%20styled-components%3A%202016%E2%80%932025%20%F0%9F%92%85&tags=JavaScript,Tools"
 ---
 

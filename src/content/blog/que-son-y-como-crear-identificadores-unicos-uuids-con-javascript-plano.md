@@ -7,6 +7,9 @@ type: "blog"
 tags: ["JavaScript"]
 author: Jorge Baumann
 intro: true
+relatedPosts:
+  - "evita-que-la-pantalla-se-duerma-con-javascript-domina-la-screen-wake-lock-api"
+  - "que-son-las-iife-en-javascript-y-como-funcionan"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Qu%C3%A9%20son%20y%20c%C3%B3mo%20crear%20identificadores%20%C3%BAnicos%20(UUIDs)%20con%20JavaScript%20plano&tags=JavaScript"
 ---
 

@@ -8,6 +8,9 @@ intro: true
 tags:
   - JavaScript
   - TIL
+relatedPosts:
+  - "el-bloque-finally-en-javascript-no-es-lo-que-parece"
+  - "por-que-every-devuelve-true-en-un-array-vacio"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Una%20d%C3%A9cada%20con%20JavaScript%20y%20no%20sab%C3%ADa%20esto%20sobre%20los%20bucles&tags=JavaScript,TIL"
 ---
 

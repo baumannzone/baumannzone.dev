@@ -4,6 +4,9 @@ description: "Por qué Gmail dice que un nombre de usuario está ocupado aunque 
 pubDate: 2026-10-06
 updatedDate: 2026-11-12
 tags: [TIL]
+relatedPosts:
+  - "enlaces-sms-el-mailto-de-los-mensajes-de-texto"
+  - "http-http-http-es-una-url-valida"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Un%20nombre%20de%20Gmail%20puede%20estar%20ocupado%20aunque%20el%20correo%20rebote&tags=TIL"
 ---
 
