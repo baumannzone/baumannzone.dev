@@ -18,6 +18,7 @@ export const SITE_OWNER = {
   description:
     "Ingeniero de software y divulgador de contenido. Escribo sobre desarrollo de software, web e IA. Speaker. Apasionado del BJJ.",
   knowsAbout: ["JavaScript", "HTML", "CSS", "Testing", "Desarrollo web", "IA"],
+  wikidata: "https://www.wikidata.org/wiki/Q142337699",
   profiles: {
     github: "https://github.com/baumannzone",
     linkedin: "https://www.linkedin.com/in/baumannzone/",
@@ -28,5 +29,8 @@ export const SITE_OWNER = {
     youtube: "https://www.youtube.com/@baumannzone",
     devto: "https://dev.to/baumannzone",
     codepen: "https://codepen.io/baumannzone",
+    mastodon: "https://techhub.social/@baumannzone",
+    twitch: "https://www.twitch.tv/baumannzone",
+    tiktok: "https://www.tiktok.com/@baumannzone",
   },
 };

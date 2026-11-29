@@ -1,7 +1,13 @@
 ---
 import type { Tags } from '../types/tags';
-import { SITE_OWNER } from '../consts';
-import { breadcrumbSchema } from '../utils/schema';
+import { SITE_DESCRIPTION, SITE_OWNER } from '../consts';
+import {
+  breadcrumbSchema,
+  personId,
+  personSchema,
+  websiteId,
+  websiteSchema,
+} from '../utils/schema';
 
 interface Props {
   title: string;
@@ -27,13 +33,7 @@ const {
 
 const homeUrl = new URL('/', Astro.site).href;
 const url = new URL(`/blog/${slug}/`, homeUrl).href;
-const publisher = {
-  '@type': 'Person',
-  '@id': `${homeUrl}#person`,
-  name: SITE_OWNER.name,
-  url: homeUrl,
-  sameAs: Object.values(SITE_OWNER.profiles),
-};
+const authorRef = { '@id': personId(Astro.site) };
 const publishedDate = pubDate.toISOString();
 const modifiedDate = updatedDate ? updatedDate.toISOString() : publishedDate;
 
@@ -48,18 +48,21 @@ const jsonLd = {
       url: url,
       datePublished: publishedDate,
       dateModified: modifiedDate,
-      inLanguage: 'es-ES',
+      inLanguage: 'es',
+      isPartOf: { '@id': websiteId(Astro.site) },
       ...(tags && tags.length > 0 && { keywords: tags.join(', ') }),
       author: author === SITE_OWNER.name
-        ? publisher
+        ? authorRef
         : { '@type': 'Person', name: author },
-      publisher,
+      publisher: authorRef,
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': url,
       },
       articleSection: 'Technology',
     },
+    personSchema(Astro.site),
+    websiteSchema(Astro.site, SITE_DESCRIPTION),
     breadcrumbSchema(Astro.site, [
       { name: 'Inicio', path: '/' },
       { name: 'Blog', path: '/blog/' },

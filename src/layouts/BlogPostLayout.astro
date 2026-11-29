@@ -37,6 +37,7 @@ const showComments = !import.meta.env.DEV;
 const postUrl = new URL(`/blog/${slug}/`, Astro.site).href;
 ---
 
+<!doctype html>
 <html lang='es'>
   <head>
     <BaseHead
@@ -44,6 +45,8 @@ const postUrl = new URL(`/blog/${slug}/`, Astro.site).href;
       description={description}
       ogImage={ogImage}
       ogType='article'
+      publishedTime={pubDate.toISOString()}
+      modifiedTime={updatedDate?.toISOString()}
     />
     <BlogJsonLd
       title={title}
@@ -64,15 +67,6 @@ const postUrl = new URL(`/blog/${slug}/`, Astro.site).href;
         class='absolute inset-x-2 -top-6 -z-10 h-12 -rotate-3 bg-gradient-to-r from-violet-300 via-pink-300 to-sky-300 blur-3xl dark:from-violet-500/90 dark:via-pink-500/70 dark:to-sky-500/80'
       >
       </div>
-      <meta property='article:published_time' content={pubDate.toISOString()} />
-      {
-        updatedDate && (
-          <meta
-            property='article:modified_time'
-            content={updatedDate.toISOString()}
-          />
-        )
-      }
       <header class='max-w-prose mx-auto'>
         <div class='text-gray-500 text-xs dark:text-gray-400'>
           <FormattedDate date={pubDate} />

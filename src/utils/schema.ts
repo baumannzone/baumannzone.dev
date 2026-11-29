@@ -6,6 +6,11 @@ export const personId = (site: URL | undefined) => `${homeUrl(site)}#person`;
 export const websiteId = (site: URL | undefined) => `${homeUrl(site)}#website`;
 
 export function personSchema(site: URL | undefined) {
+  const sameAs = [
+    ...Object.values(SITE_OWNER.profiles),
+    ...(SITE_OWNER.wikidata ? [SITE_OWNER.wikidata] : []),
+  ];
+
   return {
     "@type": "Person",
     "@id": personId(site),
@@ -15,7 +20,7 @@ export function personSchema(site: URL | undefined) {
     description: SITE_OWNER.description,
     url: homeUrl(site),
     knowsAbout: SITE_OWNER.knowsAbout,
-    sameAs: Object.values(SITE_OWNER.profiles),
+    sameAs,
   };
 }
 

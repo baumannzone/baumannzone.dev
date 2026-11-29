@@ -10,6 +10,8 @@ interface Props {
   ogImage?: string;
   ogType?: 'website' | 'article' | 'profile';
   noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 // public/opengraph.png: shared fallback so previews don't depend on the OG service.
@@ -21,6 +23,8 @@ const {
   ogImage = defaultOgImage,
   ogType = 'website',
   noindex = false,
+  publishedTime,
+  modifiedTime,
 } = Astro.props;
 
 const isDefaultOgImage = ogImage === defaultOgImage;
@@ -62,6 +66,16 @@ const isDefaultOgImage = ogImage === defaultOgImage;
       <meta property='og:image:width' content='1600' />
       <meta property='og:image:height' content='900' />
     </>
+  )
+}
+{
+  publishedTime && (
+    <meta property='article:published_time' content={publishedTime} />
+  )
+}
+{
+  modifiedTime && (
+    <meta property='article:modified_time' content={modifiedTime} />
   )
 }
 
