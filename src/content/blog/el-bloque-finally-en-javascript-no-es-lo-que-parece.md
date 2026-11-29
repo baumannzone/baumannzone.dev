@@ -7,6 +7,9 @@ tags: ["JavaScript", "TIL"]
 author: "Jorge Baumann"
 intro: true
 type: "blog"
+relatedPosts:
+  - "doble-signo-de-interrogacion-en-javascript"
+  - "una-decada-con-javascript-y-no-sabia-esto-sobre-los-bucles"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=El%20bloque%20finally%20en%20JavaScript%20no%20es%20lo%20que%20parece&tags=JavaScript,TIL"
 ---
 

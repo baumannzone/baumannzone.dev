@@ -7,6 +7,9 @@ tags: [JavaScript]
 type: blog
 author: Jorge Baumann
 intro: true
+relatedPosts:
+  - "fragmentos-de-texto-en-urls-navegacion-exacta-sin-anclas"
+  - "que-son-y-como-crear-identificadores-unicos-uuids-con-javascript-plano"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=C%C3%B3mo%20obtener%20la%20URL%20actual%20con%20JavaScript%20(y%20sacarle%20provecho)&tags=JavaScript"
 ---
 

@@ -10,6 +10,9 @@ tags:
   - JavaScript
   - Node.js
   - Fundamentals
+relatedPosts:
+  - "motores-y-runtimes-de-javascript-la-diferencia-y-el-mapa-de-2026"
+  - "dirtyblanket-un-gusano-de-linux-escondido-en-falsos-paquetes-de-express"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Entendiendo%20package.json%3A%20una%20gu%C3%ADa%20para%20dummies&tags=JavaScript,Node.js,Fundamentals"
 ---
 

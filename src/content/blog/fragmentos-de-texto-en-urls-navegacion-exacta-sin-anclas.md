@@ -6,6 +6,9 @@ updatedDate: 2026-11-12
 type: blog
 author: Jorge Baumann
 tags: ["Web"]
+relatedPosts:
+  - "como-obtener-la-url-actual-con-javascript-y-sacarle-provecho"
+  - "enlaces-sms-el-mailto-de-los-mensajes-de-texto"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Fragmentos%20de%20texto%20en%20URLs%3A%20navegaci%C3%B3n%20exacta%20sin%20anclas&tags=Web"
 ---
 

@@ -7,6 +7,9 @@ author: Jorge Baumann
 tags:
   - HTML
   - CSS
+relatedPosts:
+  - "pure-css-arcade-machine"
+  - "dibujar-con-css"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Pure%20CSS%20Cake%20%F0%9F%8E%82&tags=HTML,CSS"
 ---
 

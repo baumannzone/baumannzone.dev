@@ -7,6 +7,9 @@ type: blog
 author: Jorge Baumann
 intro: true
 tags: ["JavaScript", "Cheatsheet"]
+relatedPosts:
+  - "doble-signo-de-interrogacion-en-javascript"
+  - "el-bloque-finally-en-javascript-no-es-lo-que-parece"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=NaN%20en%20JavaScript%3A%20gu%C3%ADa%20r%C3%A1pida%20para%20desarrolladores&tags=JavaScript,Cheatsheet"
 ---
 

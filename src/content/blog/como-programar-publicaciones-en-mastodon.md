@@ -5,6 +5,9 @@ pubDate: 2022-11-21
 type: blog
 author: Jorge Baumann
 tags: ["Social Media"]
+relatedPosts:
+  - "no-uses-google-analytics-nunca-mas"
+  - "añadiendo-comentarios-al-blog"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=C%C3%B3mo%20programar%20publicaciones%20en%20Mastodon&tags=Social%20Media"
 ---
 

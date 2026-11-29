@@ -7,6 +7,9 @@ author: Jorge Baumann
 tags:
   - HTML
   - CSS
+relatedPosts:
+  - "pure-css-cake"
+  - "el-juego-del-unicornio"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Pure%20CSS%20Arcade%20Machine%20%F0%9F%95%B9%EF%B8%8F&tags=HTML,CSS"
 ---
 

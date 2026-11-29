@@ -9,6 +9,9 @@ tags:
   - HTML
   - CSS
   - JavaScript
+relatedPosts:
+  - "pure-css-arcade-machine"
+  - "pure-css-cake"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=%F0%9F%91%BE%20Pure%20CSS%20Game%20Boy&tags=HTML,CSS,JavaScript"
 ---
 

@@ -8,6 +8,9 @@ author: Jorge Baumann
 intro: true
 tags:
   - JavaScript
+relatedPosts:
+  - "doble-signo-de-interrogacion-en-javascript"
+  - "que-son-y-como-crear-identificadores-unicos-uuids-con-javascript-plano"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=%C2%BFQu%C3%A9%20son%20las%20IIFE%20en%20JavaScript%20y%20c%C3%B3mo%20funcionan%3F&tags=JavaScript"
 ---
 

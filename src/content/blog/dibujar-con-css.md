@@ -6,6 +6,9 @@ updatedDate: 2025-04-15
 type: blog
 author: Jorge Baumann
 tags: ["CSS", "Personal"]
+relatedPosts:
+  - "pure-css-arcade-machine"
+  - "el-juego-del-unicornio"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Dibujar%20con%20CSS&tags=CSS,Personal"
 ---
 

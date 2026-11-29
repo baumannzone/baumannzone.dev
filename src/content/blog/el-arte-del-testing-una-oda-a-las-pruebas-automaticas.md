@@ -8,6 +8,9 @@ author: Jorge Baumann
 tags:
   - JavaScript
   - Testing
+relatedPosts:
+  - "about-testing"
+  - "testing-con-javascript"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=El%20arte%20del%20testing%3A%20una%20oda%20a%20las%20pruebas%20autom%C3%A1ticas&tags=JavaScript,Testing"
 ---
 

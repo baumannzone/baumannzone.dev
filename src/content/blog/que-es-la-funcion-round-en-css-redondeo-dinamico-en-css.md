@@ -7,6 +7,9 @@ type: blog
 author: Jorge Baumann
 tags:
   - CSS
+relatedPosts:
+  - "la-gran-mentira-de-letter-spacing-en-css-que-no-sabias"
+  - "entendiendo-flow-layout-en-css"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Qu%C3%A9%20es%20la%20funci%C3%B3n%20round()%20en%20CSS%3A%20redondeo%20din%C3%A1mico&tags=CSS"
 ---
 

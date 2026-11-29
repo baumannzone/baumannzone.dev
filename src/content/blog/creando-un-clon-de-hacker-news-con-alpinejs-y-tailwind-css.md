@@ -9,6 +9,9 @@ intro: true
 tags:
   - CSS
   - JavaScript
+relatedPosts:
+  - "cursores-en-css"
+  - "que-son-las-iife-en-javascript-y-como-funcionan"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=C%C3%B3mo%20hice%20un%20clon%20de%20Hacker%20News%20con%20Alpine.js%20y%20Tailwind%20CSS&tags=CSS,JavaScript"
 ---
 

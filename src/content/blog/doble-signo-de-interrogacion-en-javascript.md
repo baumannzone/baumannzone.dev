@@ -8,6 +8,9 @@ author: Jorge Baumann
 tags:
   - JavaScript
 
+relatedPosts:
+  - "doble-igual-vs-triple-igual-en-javascript"
+  - "nan-en-javascript-guia-rapida"
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Operador%20de%20doble%20signo%20de%20interrogaci%C3%B3n%20(??)%20en%20JavaScript&tags=JavaScript"
 ---
 
