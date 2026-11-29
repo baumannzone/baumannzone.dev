@@ -1,10 +1,19 @@
 ---
 import DefaultLayout from "../layouts/DefaultLayout.astro";
+import JsonLd from "../components/JsonLd.astro";
 import { SITE_OWNER } from "../consts";
+import { webPageJsonLd } from "../utils/schema";
 
 const title = "Mis redes sociales y comunidades | Baumannzone.dev";
 const description =
   "Encuéntrame en X, LinkedIn, Instagram, YouTube y otras redes. Desarrollo web, JavaScript, IA, charlas y algún vistazo a mi día a día.";
+const jsonLd = webPageJsonLd({
+  site: Astro.site,
+  path: "/redes/",
+  title,
+  description,
+  breadcrumbName: "Redes sociales",
+});
 
 const groups = [
   {
@@ -125,6 +134,7 @@ const groups = [
 ---
 
 <DefaultLayout title={title} description={description}>
+  <JsonLd slot="head" data={jsonLd} />
   <div class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
     <div class="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
       <header class="mx-auto max-w-3xl text-center">

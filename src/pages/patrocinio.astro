@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import DefaultLayout from '../layouts/DefaultLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { webPageJsonLd } from '../utils/schema';
 import arcade from '../assets/blog/pure-css-arcade-machine/arcade.png';
 import caballo from '../assets/patrocinio/2.avif';
 import meme from '../assets/patrocinio/huevo-gallina-sort.jpg';
@@ -26,9 +28,20 @@ const propuestas = [
   { titulo: '🥳 Meme expert', texto: '¿Sabías que, además de escribir código, tengo un dominio excelente en materia de memes? Patrocíname y recibirás menciones especiales en mis memes más virales.', foto: meme, alt: '¿Qué fue primero, el huevo o la gallina? En JavaScript, sort() coloca la gallina antes que el huevo.' },
   { titulo: '🎨 CSS Art', texto: 'Dibujo con CSS y HTML, ¿quieres verlo en directo? Patrocíname y recibirás menciones especiales en mis dibujos más creativos.', foto: arcade, alt: 'Máquina recreativa azul de Pac-Man dibujada con CSS' },
 ];
+const title = 'Patrocina mi contenido | Baumannzone.dev';
+const description =
+  'Patrocina mis charlas, demos y contenido sobre desarrollo web. Flexiones en directo y entrada a caballo incluidas en el repertorio.';
+const jsonLd = webPageJsonLd({
+  site: Astro.site,
+  path: '/patrocinio/',
+  title,
+  description,
+  breadcrumbName: 'Patrocinio',
+});
 ---
 
-<DefaultLayout title="Patrocina mi contenido | Baumannzone.dev" description="Patrocina mis charlas, demos y contenido sobre desarrollo web. Flexiones en directo y entrada a caballo incluidas en el repertorio.">
+<DefaultLayout title={title} description={description}>
+  <JsonLd slot='head' data={jsonLd} />
   <div class="bg-white text-gray-900">
     <div class="bmn-container mx-auto">
       <header class="grid items-center gap-8 py-12 lg:grid-cols-2 lg:gap-14 lg:py-20">

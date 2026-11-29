@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_OWNER } from "../consts";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_OWNER } from "../consts";
 
 const homeUrl = (site: URL | undefined) => new URL("/", site).href;
 
@@ -44,5 +44,46 @@ export function breadcrumbSchema(
       name: item.name,
       item: new URL(item.path, site).href,
     })),
+  };
+}
+
+/**
+ * Build a complete JSON-LD graph for standard informational pages.
+ */
+export function webPageJsonLd({
+  site,
+  path,
+  title,
+  description,
+  breadcrumbName,
+}: {
+  site: URL | undefined;
+  path: string;
+  title: string;
+  description: string;
+  breadcrumbName: string;
+}) {
+  const pageUrl = new URL(path, site).href;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: title,
+        description,
+        inLanguage: "es",
+        isPartOf: { "@id": websiteId(site) },
+        about: { "@id": personId(site) },
+        author: { "@id": personId(site) },
+      },
+      personSchema(site),
+      websiteSchema(site, SITE_DESCRIPTION),
+      breadcrumbSchema(site, [
+        { name: "Inicio", path: "/" },
+        { name: breadcrumbName, path },
+      ]),
+    ],
   };
 }
