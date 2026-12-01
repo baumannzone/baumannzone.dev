@@ -10,6 +10,7 @@ import notFoundImg from "../assets/easter-eggs/pagina-404.webp";
 import screenSaverImg from "../assets/easter-eggs/salvapantallas.webp";
 import rickrollImg from "../assets/easter-eggs/rickroll.webp";
 import millisecondsImg from "../assets/easter-eggs/milisegundos.webp";
+import noCursorImg from "../assets/easter-eggs/foto-sin-cursor.webp";
 
 const title = "Easter eggs | Baumannzone.dev";
 const description =
@@ -97,6 +98,17 @@ const eggs: EasterEgg[] = [
     ],
     image: millisecondsImg,
     alt: "Párrafo de la página Sobre mí que empieza con \"Nací hace 1,226,094,533,072 milisegundos\"",
+  },
+  {
+    id: "foto-sin-cursor",
+    title: "El ratón que desaparece",
+    where: { label: "Cualquier artículo del blog", href: "/blog/" },
+    how: "Baja hasta el final del artículo y pasa el ratón por encima de mi foto, la de \"Escrito por Jorge Baumann\".",
+    description: [
+      "El cursor desaparece mientras estás encima de la foto y vuelve en cuanto sales. Es una sola línea de CSS: cursor: none.",
+    ],
+    image: noCursorImg,
+    alt: "Bloque \"Escrito por Jorge Baumann\" al final de un artículo, con mi foto redonda en blanco y negro y una breve biografía",
   },
 ];
 ---
