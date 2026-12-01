@@ -1,0 +1,264 @@
+---
+title: "Paquetes de npm que Node.js ya no necesita en 2026"
+description: "Las novedades de Node.js 24 y 26 que sustituyen a tsx, better-sqlite3, dayjs, uuid, dotenv o pkg, con una demo que te dice qué sobra en tu package.json."
+pubDate: 2026-12-01
+author: Jorge Baumann
+intro: true
+tags:
+  - Node.js
+  - JavaScript
+  - Tools
+relatedPosts:
+  - "motores-y-runtimes-de-javascript-la-diferencia-y-el-mapa-de-2026"
+  - "entendiendo-package-json-una-guia-para-dummies"
+  - "dirtyblanket-un-gusano-de-linux-escondido-en-falsos-paquetes-de-express"
+ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=Paquetes%20de%20npm%20que%20Node.js%20ya%20no%20necesita%20en%202026&tags=Node.js,JavaScript,Tools"
+---
+
+import Detector from "../../components/demos-blog/paquetes-de-npm-que-node-ya-no-necesita-en-2026/detector.astro";
+
+En el último año, Node.js ha incorporado cosas para las que antes instalabas un paquete: ejecutar TypeScript, una base de datos SQLite, fechas con `Temporal`, UUID v7, ejecutables de un solo archivo y hasta `debounce` y `throttle`. Cada dependencia que quitas es una menos que actualizar y una menos por la que te puede entrar un problema de seguridad.
+
+Hoy hay dos versiones LTS, Node 24 y Node 26 (Node 25 ya no tiene soporte), y no todo está en las dos. En cada sección te digo desde qué versión lo tienes.
+
+## Qué paquetes sobran en tu package.json
+
+Pega tu `package.json` y elige tu versión de Node. La demo te dice qué dependencias puedes quitar y con qué las sustituyes. Además de lo nuevo, incluye clásicos que Node ya cubría desde hace tiempo, como `node-fetch`, `rimraf` o `nodemon`.
+
+<Detector />
+
+## TypeScript sin tsx ni ts-node
+
+```bash
+node servidor.ts
+```
+
+Node quita las anotaciones de tipos y ejecuta lo que queda. Es estable desde Node 24.12 y 25.2, así que lo tienes en las dos LTS.
+
+Dos cosas a tener en cuenta:
+
+- **No comprueba los tipos.** Si tu código tiene un error de tipos, se ejecuta igual. Para eso sigues necesitando `tsc --noEmit`.
+- **Solo vale la sintaxis que se puede borrar sin más.** Un `enum`, un `namespace` o un `private` en los parámetros del constructor generan código, y Node no lo hace. Si activas `erasableSyntaxOnly` en tu `tsconfig.json`, TypeScript te avisa cuando uses algo de eso.
+
+## SQLite sin better-sqlite3
+
+```js
+import { Database } from "node:sqlite";
+
+const db = new Database("tienda.db");
+db.exec("CREATE TABLE IF NOT EXISTS productos (id INTEGER PRIMARY KEY, nombre TEXT)");
+
+db.prepare("INSERT INTO productos (nombre) VALUES (?)").run("Teclado");
+console.table(db.prepare("SELECT * FROM productos").all());
+```
+
+`node:sqlite` ya no necesita ningún flag y desde Node 24.15 y 25.7 está en fase de *release candidate*: no se esperan más cambios que rompan tu código antes de marcarlo como estable. Al no ser un módulo nativo de npm, tampoco hay que compilar nada al instalar ni al cambiar de versión de Node.
+
+Un detalle: desde Node 26.11 la clase se llama `Database`. En Node 24 (y en las primeras 26) se llama `DatabaseSync`, que sigue funcionando como alias.
+
+## Fechas sin moment, dayjs ni date-fns
+
+Node 26 trae `Temporal` activado por defecto. Es la API que viene a sustituir a `Date`: objetos inmutables, fechas sin hora, duraciones y zonas horarias de verdad.
+
+```js
+const hoy = Temporal.Now.plainDateISO(); // 2026-12-01
+const entrega = hoy.add({ days: 30 });
+
+entrega.toString(); // "2026-12-31"
+hoy.until(entrega).days; // 30
+```
+
+Con zonas horarias:
+
+```js
+const reunion = Temporal.ZonedDateTime.from("2026-12-15T10:00[Europe/Madrid]");
+
+reunion.withTimeZone("America/Mexico_City").toPlainTime().toString(); // "03:00:00"
+```
+
+Y a diferencia de `Date`, los meses empiezan en 1. En Node 24 no está activado.
+
+## UUID v7 sin el paquete uuid
+
+```js
+import { randomUUIDv7 } from "node:crypto";
+
+randomUUIDv7(); // "01a2310c-0100-7145-8972-03301701298d"
+```
+
+`crypto.randomUUID()` lleva años en Node, y ya te conté cómo [generar UUIDs sin librerías](/blog/que-son-y-como-crear-identificadores-unicos-uuids-con-javascript-plano/). Pero genera la versión 4, que es aleatoria de principio a fin. La versión 7 empieza por la fecha y la hora en milisegundos, así que los IDs salen ordenados por momento de creación. A las bases de datos eso les viene muy bien para los índices.
+
+Está en Node 26.1 y 24.16. Ojo: Node avisa de que el reloj que usa puede ir hacia atrás, así que el orden no está garantizado al cien por cien.
+
+## Ejecutables sin pkg
+
+Para convertir tu script en un ejecutable que funcione sin tener Node instalado:
+
+```bash
+echo '{ "main": "hola.js", "output": "hola" }' > sea-config.json
+node --build-sea sea-config.json
+./hola
+```
+
+Antes había que generar un archivo intermedio, copiar el binario de `node` e inyectarlo con `postject`. Ahora es un comando. El ejecutable lleva Node dentro, así que pesa lo que pesa Node.
+
+Llegó en Node 25.5, así que lo tienes en Node 26 pero no en Node 24. En macOS hay que firmar el binario antes de ejecutarlo (`codesign --sign - hola`), y la documentación lo marca como "en desarrollo activo": puede cambiar.
+
+## Variables de entorno sin dotenv
+
+```bash
+node --env-file=.env app.js
+
+# Si el archivo no existe, no falla
+node --env-file-if-exists=.env.local app.js
+```
+
+Y si prefieres cargarlo desde el código:
+
+```js
+import { loadEnvFile } from "node:process";
+
+loadEnvFile(); // lee ./.env
+```
+
+Existían desde hace tiempo, pero dejaron de ser experimentales en Node 24.10.
+
+## Base64 y hexadecimal sin base64-js
+
+```js
+const bytes = new TextEncoder().encode("hola");
+
+bytes.toBase64(); // "aG9sYQ=="
+bytes.toHex(); // "686f6c61"
+Uint8Array.fromBase64("aG9sYQ=="); // los mismos bytes
+```
+
+Esto no es de Node, es del lenguaje, así que funciona igual en el navegador. A diferencia de `btoa`, trabaja con bytes y no se rompe con tildes ni emojis.
+
+Llegó con V8 14.1 en Node 25, así que de las LTS solo lo tienes en Node 26. En Node 24 sigues teniendo `Buffer.from(texto).toString("base64")`.
+
+## debounce y throttle sin lodash
+
+```js
+import { writeFile } from "node:fs/promises";
+import { debounce, throttle } from "node:util";
+
+// Solo se ejecuta cuando pasan 500 ms sin llamadas nuevas
+const guardar = debounce(async (texto) => {
+  await writeFile("borrador.txt", texto);
+}, 500);
+
+// Como mucho 2 peticiones por segundo
+const pedir = throttle((id) => fetch(`https://api.example.com/items/${id}`), 2, 1000);
+```
+
+Llegaron en Node 26.10, así que solo están en Node 26. No son una copia de los de lodash: devuelven promesas, y `throttle` recibe cuántas llamadas permites por intervalo, no solo el intervalo.
+
+## Tests sin Jest ni Vitest
+
+`node:test` es estable desde Node 20, pero mucha gente sigue instalando Jest por costumbre. Tiene lo básico que usas en el día a día: tests, mocks y snapshots.
+
+```js
+// carrito.test.js
+import { test, mock } from "node:test";
+import assert from "node:assert/strict";
+import { total, pagar } from "./carrito.js";
+
+test("suma los precios", () => {
+  assert.equal(total([12, 5, 30]), 47);
+});
+
+test("cobra el total una sola vez", () => {
+  const cobrar = mock.fn();
+  pagar([12, 5, 30], cobrar);
+
+  assert.equal(cobrar.mock.callCount(), 1);
+  assert.deepEqual(cobrar.mock.calls[0].arguments, [47]);
+});
+
+test("el resumen del pedido no cambia", (t) => {
+  t.assert.snapshot({ productos: 3, total: 47 });
+});
+```
+
+```bash
+node --test
+```
+
+`node --test` busca por su cuenta los archivos de test, como `*.test.js`, y los ejecuta. La primera vez, el test del snapshot falla porque todavía no hay nada guardado con lo que comparar: lo creas con `node --test --test-update-snapshots`.
+
+Lo nuevo de este año:
+
+- **Orden aleatorio** con `--test-randomize` (Node 26.1 y 24.16). Si un test solo pasa porque otro se ejecutó antes, así lo descubres.
+- **El modo watch** (`node --test --watch`) es estable desde Node 26.14.
+- **Cobertura de todo el proyecto** con `--test-coverage-include-all`, que también cuenta los archivos que ningún test importa. La cobertura en sí (`--experimental-test-coverage`) sigue siendo experimental.
+
+Hay casos en los que todavía no lo cambiaría. Si tus tests usan JSX, se ejecutan en un navegador o mockean muchos módulos (`mock.module` sigue siendo experimental), quédate con Vitest o Jest.
+
+## Retoques pequeños de Node 26
+
+Con V8 14.6 llegan dos métodos más del lenguaje. `Map.prototype.getOrInsert()` te ahorra el típico "si no existe la clave, créala":
+
+```js
+const porCategoria = new Map();
+
+for (const producto of productos) {
+  porCategoria.getOrInsert(producto.categoria, []).push(producto);
+}
+```
+
+Y `Iterator.concat()` encadena varios iterables sin crear un array intermedio:
+
+```js
+for (const tarea of Iterator.concat(urgentes, normales)) {
+  procesar(tarea);
+}
+```
+
+Y si usabas `chalk` solo para dar color a la terminal, `util.styleText()` acepta colores hexadecimales desde Node 26.1:
+
+```js
+import { styleText } from "node:util";
+
+console.log(styleText("#ff5733", "Naranja"));
+console.log(styleText(["#00f", "bold"], "Azul y en negrita"));
+```
+
+## Lo que ya tenías y quizá no usas
+
+No es de este año, pero sigo viendo estos paquetes en proyectos nuevos:
+
+- **`node-fetch`**: `fetch()` es global desde Node 18.
+- **`ws`**: el cliente `WebSocket` es global y estable desde Node 22.4. Para montar un servidor de WebSockets sigues necesitando `ws`.
+- **`nodemon`**: `node --watch app.js` es estable desde Node 22.
+- **`glob`**: `fs.glob()` es estable desde Node 24.
+- **`rimraf` y `mkdirp`**: `fs.rm(ruta, { recursive: true, force: true })` y `fs.mkdir(ruta, { recursive: true })`.
+- **`minimist`**: `util.parseArgs()` lee los argumentos de la línea de comandos. Para una CLI con subcomandos, `commander` sigue teniendo sentido.
+
+## Lo que todavía no quitaría
+
+Hay más cosas en camino, pero aún no las usaría en producción:
+
+- **`localStorage`**: está sin flag desde Node 25, en *release candidate*. En Node 26, si no le pasas `--localstorage-file`, lanza un error al usarlo.
+- **`node:ffi`**: llama a librerías nativas sin escribir un addon, como hace `koffi`. Experimental desde Node 26.1.
+- **`fsPromises.mkstemp()`**: crea archivos temporales con nombre único, como `tmp`. Experimental, de Node 26.14.
+- **`URLPattern`**: es global desde Node 24, pero sigue siendo experimental.
+
+## Conclusión
+
+Antes de instalar un paquete para algo pequeño, mira si Node ya lo trae. En Node 24 ya tienes TypeScript, SQLite, UUID v7 y `.env`. Si puedes pasarte a Node 26, se suman `Temporal`, los ejecutables, base64 en `Uint8Array` y `debounce`.
+
+## Fuentes
+
+- [Node.js 26.0.0](https://nodejs.org/en/blog/release/v26.0.0), las notas de la versión (Temporal, V8 14.6, `getOrInsert` e `Iterator.concat`).
+- [Node.js 25.0.0](https://nodejs.org/en/blog/release/v25.0.0), las notas de la versión (V8 14.1 y base64 en `Uint8Array`).
+- [Previous releases](https://nodejs.org/en/about/previous-releases), el estado de cada versión de Node.
+- [Modules: TypeScript](https://nodejs.org/api/typescript.html), sobre ejecutar TypeScript.
+- [SQLite](https://nodejs.org/api/sqlite.html), la documentación de `node:sqlite`.
+- [Crypto](https://nodejs.org/api/crypto.html), con `randomUUIDv7()`.
+- [Single executable applications](https://nodejs.org/api/single-executable-applications.html), sobre `--build-sea`.
+- [Command-line options](https://nodejs.org/api/cli.html), con `--env-file` y `--env-file-if-exists`.
+- [Util](https://nodejs.org/api/util.html), con `debounce()`, `throttle()`, `styleText()` y `parseArgs()`.
+- [Test runner](https://nodejs.org/api/test.html), la documentación de `node:test`.
+- [Global objects](https://nodejs.org/api/globals.html), con `localStorage` y `URLPattern`.
+- [FFI](https://nodejs.org/api/ffi.html), la documentación de `node:ffi`.

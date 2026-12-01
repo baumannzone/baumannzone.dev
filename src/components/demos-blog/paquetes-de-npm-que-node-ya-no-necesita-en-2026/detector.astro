@@ -1,0 +1,371 @@
+---
+import DemoLayout from "../demo-layout.astro";
+
+const example = `{
+  "name": "mi-api",
+  "dependencies": {
+    "better-sqlite3": "^11.8.0",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "uuid": "^11.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "chalk": "^5.4.1",
+    "nodemon": "^3.1.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}`;
+---
+
+<DemoLayout name="qué paquetes sobran en tu package.json" tag="@baumannzone">
+  <div class="pkgscan" data-pkgscan>
+    <div class="pkgscan__input">
+      <label class="pkgscan__label" for="pkgscan-source">
+        Pega tu <code>package.json</code> (o una lista de paquetes)
+      </label>
+      <textarea
+        id="pkgscan-source"
+        class="pkgscan__textarea"
+        rows="12"
+        spellcheck="false"
+        autocomplete="off"
+        data-source>{example}</textarea
+      >
+
+      <fieldset class="pkgscan__versions">
+        <legend class="pkgscan__label">Tu versión de Node</legend>
+        <label class="pkgscan__radio">
+          <input type="radio" name="pkgscan-node" value="v24" data-node />
+          Node 24 LTS
+        </label>
+        <label class="pkgscan__radio">
+          <input type="radio" name="pkgscan-node" value="v26" checked data-node />
+          Node 26 LTS
+        </label>
+      </fieldset>
+    </div>
+
+    <div class="pkgscan__output" aria-live="polite">
+      <p class="pkgscan__summary" data-summary>
+        Activa JavaScript para analizar tu <code>package.json</code>.
+      </p>
+      <ul class="pkgscan__list" role="list" data-results></ul>
+    </div>
+  </div>
+</DemoLayout>
+
+<style is:global>
+  .pkgscan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    color: var(--demo-text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .pkgscan__input {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pkgscan__label {
+    display: block;
+    margin: 0 0 6px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--demo-text);
+  }
+
+  .pkgscan code {
+    font-family: var(--demo-mono);
+    font-size: 13px;
+    color: var(--demo-code);
+    background: var(--demo-code-bg);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  .pkgscan__textarea {
+    width: 100%;
+    min-height: 280px;
+    padding: 12px;
+    font-family: var(--demo-mono);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--demo-text);
+    background: var(--demo-bg);
+    border: 1px solid var(--demo-border);
+    border-radius: 10px;
+    resize: vertical;
+    tab-size: 2;
+  }
+
+  .pkgscan__textarea:focus-visible,
+  .pkgscan__radio input:focus-visible {
+    outline: 2px solid var(--demo-accent);
+    outline-offset: 2px;
+  }
+
+  .pkgscan__versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pkgscan__versions legend {
+    width: 100%;
+  }
+
+  .pkgscan__radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .pkgscan__radio input {
+    accent-color: var(--demo-accent);
+  }
+
+  .pkgscan__output {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .pkgscan__summary {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .pkgscan__summary strong {
+    font-weight: 700;
+  }
+
+  .pkgscan__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pkgscan__card {
+    padding: 14px 16px;
+    background: var(--demo-bg);
+    border: 1px solid var(--demo-border);
+    border-left: 3px solid var(--pkgscan-state, var(--demo-accent));
+    border-radius: 10px;
+  }
+
+  .pkgscan__card--ok {
+    --pkgscan-state: #16a34a;
+  }
+
+  .pkgscan__card--upgrade {
+    --pkgscan-state: #d97706;
+  }
+
+  .pkgscan__card p {
+    margin: 0;
+  }
+
+  .pkgscan__card p + p {
+    margin-top: 6px;
+  }
+
+  .pkgscan__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+
+  .pkgscan__pkg {
+    font-family: var(--demo-mono);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+
+  .pkgscan__card--upgrade .pkgscan__pkg {
+    text-decoration: none;
+  }
+
+  .pkgscan__badge {
+    font-family: var(--demo-mono);
+    font-size: 11px;
+    color: var(--demo-caption);
+    border: 1px solid var(--demo-tag-border);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+
+  .pkgscan__meta {
+    font-size: 13px;
+    color: var(--demo-caption);
+  }
+
+  .pkgscan__note {
+    font-size: 14px;
+    color: var(--demo-caption);
+  }
+
+  @media (max-width: 720px) {
+    .pkgscan {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pkgscan__textarea {
+      min-height: 220px;
+    }
+  }
+</style>
+
+<script>
+  import { replacements } from "./data";
+
+  type NodeLine = "v24" | "v26";
+
+  // Acepta un package.json o una lista de nombres separados por espacios, comas o líneas
+  const readPackages = (source: string): string[] => {
+    try {
+      const json = JSON.parse(source);
+      if (json && typeof json === "object") {
+        return [
+          ...Object.keys(json.dependencies ?? {}),
+          ...Object.keys(json.devDependencies ?? {}),
+        ];
+      }
+    } catch {
+      // No es JSON: lo tratamos como lista
+    }
+
+    return source
+      .split(/[\s,"':{}]+/)
+      .map((name) => name.trim())
+      .filter((name) => /^(@[\w.-]+\/)?[\w.-]+$/.test(name));
+  };
+
+  // "26.0" se lee mejor como "26"
+  const short = (version: string) => version.replace(/\.0$/, "");
+
+  const el = <K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className?: string,
+    text?: string,
+  ): HTMLElementTagNameMap[K] => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+
+  const initScanner = (root: HTMLElement): void => {
+    const source = root.querySelector<HTMLTextAreaElement>("[data-source]");
+    const summary = root.querySelector<HTMLElement>("[data-summary]");
+    const results = root.querySelector<HTMLUListElement>("[data-results]");
+    const radios = [...root.querySelectorAll<HTMLInputElement>("[data-node]")];
+    if (!source || !summary || !results) return;
+
+    const render = () => {
+      const line = (radios.find((radio) => radio.checked)?.value ??
+        "v26") as NodeLine;
+      const installed = new Set(readPackages(source.value));
+
+      const matches = replacements.flatMap((replacement) =>
+        replacement.packages
+          .filter((name) => installed.has(name))
+          .map((name) => ({ name, replacement })),
+      );
+
+      results.replaceChildren();
+
+      if (installed.size === 0) {
+        summary.textContent = "Pega un package.json o escribe nombres de paquetes.";
+        return;
+      }
+
+      const removable = matches.filter(
+        ({ replacement }) => replacement[line] !== null,
+      ).length;
+
+      summary.replaceChildren(
+        el("strong", undefined, `${removable} de ${installed.size}`),
+        document.createTextNode(
+          removable === 1
+            ? " dependencias puede salir de tu package.json."
+            : " dependencias pueden salir de tu package.json.",
+        ),
+      );
+
+      if (matches.length === 0) {
+        summary.textContent =
+          installed.size === 1
+            ? "Esa dependencia no tiene sustituto en Node, de momento."
+            : `Ninguna de tus ${installed.size} dependencias tiene sustituto en Node, de momento.`;
+        return;
+      }
+
+      for (const { name, replacement } of matches) {
+        const version = replacement[line];
+        const card = el(
+          "li",
+          `pkgscan__card ${version ? "pkgscan__card--ok" : "pkgscan__card--upgrade"}`,
+        );
+
+        const head = el("p", "pkgscan__head");
+        head.append(el("span", "pkgscan__pkg", name), document.createTextNode("→ "));
+        head.append(el("code", undefined, replacement.builtin));
+        if (replacement.isNew) head.append(el("span", "pkgscan__badge", "nuevo"));
+
+        const meta = el(
+          "p",
+          "pkgscan__meta",
+          version
+            ? line === "v26" && replacement.v24
+              ? replacement.v24 === "24.0"
+                ? `En Node 24 y 26 · ${replacement.status}`
+                : `Desde Node ${replacement.v24} y en Node 26 · ${replacement.status}`
+              : `Desde Node ${short(version)} · ${replacement.status}`
+            : `No está en Node 24. Necesitas Node ${short(replacement.v26)} · ${replacement.status}`,
+        );
+
+        card.append(head, meta);
+        if (replacement.note) {
+          card.append(el("p", "pkgscan__note", replacement.note));
+        }
+        results.append(card);
+      }
+    };
+
+    source.addEventListener("input", render);
+    radios.forEach((radio) => radio.addEventListener("change", render));
+    render();
+  };
+
+  const bootScanners = () => {
+    document
+      .querySelectorAll<HTMLElement>("[data-pkgscan]")
+      .forEach((root) => initScanner(root));
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootScanners, { once: true });
+  } else {
+    bootScanners();
+  }
+</script>
