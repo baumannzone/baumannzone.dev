@@ -1,6 +1,6 @@
 ---
 title: "Beneficios de dar charlas como developer (y cómo preparar la tuya)"
-description: "Qué ganas al dar charlas técnicas como developer (oportunidades, contactos y confianza) y cómo preparar la tuya: público, estructura, slides, ensayos y dónde empezar."
+description: "Qué ganas al dar charlas técnicas (oportunidades, contactos y confianza) y cómo preparar la tuya: público, estructura, slides, ensayos y por dónde empezar."
 updatedDate: 2026-11-17
 intro: true
 relatedPosts:

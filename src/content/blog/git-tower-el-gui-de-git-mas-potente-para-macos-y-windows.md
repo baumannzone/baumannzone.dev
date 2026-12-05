@@ -1,6 +1,6 @@
 ---
 title: "Git Tower: el GUI de Git más potente para macOS y Windows"
-description: "Git Tower es un cliente de Git de pago para macOS y Windows. Te cuento las tres funciones que más uso: deshacer con un atajo, arrastrar y soltar commits y elegir qué líneas van en cada commit."
+description: "Git Tower es un cliente de Git de pago para macOS y Windows. Las tres funciones que más uso: deshacer con un atajo, arrastrar commits y elegir líneas."
 pubDate: 2025-01-30
 updatedDate: 2026-11-19
 type: blog

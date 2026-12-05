@@ -1,6 +1,6 @@
 ---
-title: "Si solo escribes código, no estás haciendo suficiente (según esta métrica)"
-description: 'La "métrica de la PR": cuatro formas de reaccionar ante el código que no está bien cuando revisas o abres una pull request, y qué hacer para pasar de un grupo al siguiente.'
+title: "Si solo escribes código, no estás haciendo suficiente"
+description: "La \"métrica de la PR\": cuatro formas de reaccionar al código que no está bien al revisar o abrir una pull request, y cómo pasar al siguiente grupo."
 pubDate: 2025-04-25
 updatedDate: 2026-11-17
 type: blog

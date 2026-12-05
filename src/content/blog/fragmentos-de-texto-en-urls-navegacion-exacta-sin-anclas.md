@@ -1,6 +1,6 @@
 ---
 title: "Fragmentos de texto en URLs: navegación exacta sin anclas"
-description: "Los Fragmentos de Texto llevan la precisión de los enlaces web al siguiente nivel. Ya no necesitas IDs ni anclas (anchor) para dirigir a tus usuarios al contenido exacto de una página: resalta el texto clave y mejora la experiencia de navegación. Descubre cómo implementar esta técnica para crear enlaces más útiles y directos."
+description: "Los fragmentos de texto llevan al usuario al texto exacto de una página sin IDs ni anclas. Cómo crear estos enlaces y cuándo usarlos."
 pubDate: 2024-11-05
 updatedDate: 2026-11-12
 type: blog

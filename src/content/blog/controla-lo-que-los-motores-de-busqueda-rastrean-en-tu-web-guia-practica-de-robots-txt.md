@@ -1,6 +1,6 @@
 ---
-title: "Controla lo que los motores de búsqueda rastrean en tu web: guía práctica de robots.txt"
-description: "Descubre cómo utilizar el archivo robots.txt para gestionar qué partes de tu sitio web rastrean los motores de búsqueda y los bots de IA, y por qué no sirve para desindexar ni para proteger páginas sensibles."
+title: "Guía práctica de robots.txt: qué pueden rastrear buscadores y bots"
+description: "Cómo usar robots.txt para gestionar qué rastrean los motores de búsqueda y los bots de IA, y por qué no sirve para desindexar ni proteger páginas."
 pubDate: 2024-10-22
 updatedDate: 2026-11-12
 type: blog

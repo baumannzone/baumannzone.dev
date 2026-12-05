@@ -1,6 +1,6 @@
 ---
-title: "Custom Object Formatters: personaliza cómo se ven tus objetos en la consola de DevTools"
-description: "Usa los Custom Object Formatters para que tus objetos se vean con estilos, colores y emojis en la consola de Chrome y Firefox. Cómo activarlos y un ejemplo paso a paso."
+title: "Custom Object Formatters: personaliza tus objetos en DevTools"
+description: "Usa los Custom Object Formatters para dar estilos, colores y emojis a tus objetos en la consola de Chrome y Firefox. Cómo activarlos, paso a paso."
 pubDate: 2025-04-07
 updatedDate: 2026-11-17
 published: true

@@ -1,5 +1,5 @@
 ---
-title: "DirtyBlanket: un gusano de Linux escondido en falsos paquetes de Express"
+title: "DirtyBlanket: gusano de Linux en falsos paquetes de Express"
 description: "Nueve paquetes de npm que imitan a Express y React instalan una puerta trasera en Linux y se propagan solos por SSH, AUR y npm. Cómo comprobar si te afecta."
 pubDate: 2026-10-09
 updatedDate: 2026-11-12

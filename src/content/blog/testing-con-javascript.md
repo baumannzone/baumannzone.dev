@@ -2,7 +2,7 @@
 title: "Testing con JavaScript: de cero a Jest, paso a paso"
 pubDate: 2019-09-02
 updatedDate: 2026-11-19
-description: "Aprende testing con JavaScript paso a paso: empieza con un if y un throw, sigue con el módulo assert de Node.js, crea tu propio mini-framework y termina usando Jest."
+description: "Aprende testing con JavaScript paso a paso: un if y un throw, el módulo assert de Node.js, tu propio mini-framework y, al final, Jest."
 type: blog
 author: Jorge Baumann
 tags:

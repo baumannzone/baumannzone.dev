@@ -1,6 +1,6 @@
 ---
 title: "Cómo hice un clon de Hacker News con Alpine.js y Tailwind CSS"
-description: "Cómo construí un clon minimalista de Hacker News con Alpine.js, Tailwind CSS y la API de HNPWA: la estructura, el código para pedir las noticias y la paginación."
+description: "Cómo construí un clon minimalista de Hacker News con Alpine.js, Tailwind CSS y la API de HNPWA: estructura, código para pedir noticias y paginación."
 pubDate: 2025-02-11
 updatedDate: 2026-11-17
 type: blog

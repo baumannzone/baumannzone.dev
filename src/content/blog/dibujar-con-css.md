@@ -1,6 +1,6 @@
 ---
 title: "Dibujar con CSS"
-description: "¿Dibujar con CSS? Eso me preguntan a menudo. ¿En serio? ¿Por qué? ¿Quién lo necesita? ¿Quién lo quiere? ¿Quién lo pidió? No lo sé, pero aquí tienes mi opinión desde mi perspectiva personal y profesional."
+description: "Por qué dibujo con CSS, quién lo necesita y qué aporta: mi opinión desde mi perspectiva personal y profesional."
 pubDate: 2023-07-11
 updatedDate: 2025-04-15
 type: blog

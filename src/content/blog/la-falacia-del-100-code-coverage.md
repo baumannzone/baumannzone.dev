@@ -1,6 +1,6 @@
 ---
-title: "La falacia del 100% de code coverage: por qué no garantiza que tu código funcione"
-description: "Un 100% de cobertura de código no significa que tu código no tenga errores. Te lo demuestro con un ejemplo real y te cuento qué hacer en su lugar, como el mutation testing."
+title: "La falacia del 100% de code coverage"
+description: "Un 100% de cobertura no significa que tu código no tenga errores. Te lo demuestro con un ejemplo real y qué hacer en su lugar, como el mutation testing."
 pubDate: 2023-07-18
 updatedDate: 2026-11-19
 type: blog

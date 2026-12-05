@@ -1,5 +1,5 @@
 ---
-title: "Qué son y cómo crear identificadores únicos (UUIDs) con JavaScript plano"
+title: "Qué son los UUID y cómo crearlos con JavaScript plano"
 description: "Aprende a crear identificadores únicos y seguros en tus aplicaciones web con una simple línea de código y sin librerías externas."
 pubDate: 2024-10-10
 updatedDate: 2026-11-12

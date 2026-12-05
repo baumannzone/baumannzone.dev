@@ -1,6 +1,6 @@
 ---
 title: Una década con JavaScript y no sabía esto sobre los bucles
-description: Aprende a usar break y continue de manera más efectiva con Vegeta 😏. Descubre cómo las etiquetas (labels) te permiten mejorar el flujo de tus bucles en JavaScript.
+description: "Usa break y continue con etiquetas (labels) para controlar mejor el flujo de tus bucles en JavaScript, con Vegeta de ejemplo 😏."
 pubDate: 2025-04-03
 updatedDate: 2026-11-12
 author: Jorge Baumann

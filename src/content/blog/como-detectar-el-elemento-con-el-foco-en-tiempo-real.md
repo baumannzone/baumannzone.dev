@@ -1,5 +1,5 @@
 ---
-title: "Cómo saber qué elemento tiene el foco en tiempo real con document.activeElement"
+title: "Saber qué elemento tiene el foco con document.activeElement"
 description: "Detecta qué elemento HTML tiene el foco con document.activeElement: en tiempo real con las live expressions de Chrome, con el evento focusin o con CSS."
 pubDate: 2024-09-01
 updatedDate: 2026-11-17

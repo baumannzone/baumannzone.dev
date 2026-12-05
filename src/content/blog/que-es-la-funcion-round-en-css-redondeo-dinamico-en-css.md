@@ -1,6 +1,6 @@
 ---
 title: "Qué es la función round() en CSS: redondeo dinámico"
-description: "Descubre qué es y cómo utilizar la función round() en CSS para manejar valores de manera dinámica. Aprende a redondear hacia arriba, hacia abajo (o hacia cero). ¡Potencia tu CSS con esta nueva función matemática!"
+description: "Qué es la función round() de CSS y cómo usarla para redondear valores hacia arriba, hacia abajo o hacia cero, con ejemplos."
 pubDate: 2025-02-12
 updatedDate: 2026-11-12
 type: blog

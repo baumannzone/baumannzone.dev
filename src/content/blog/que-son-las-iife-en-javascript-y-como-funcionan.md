@@ -1,6 +1,6 @@
 ---
 title: "¿Qué son las IIFE en JavaScript y cómo funcionan?"
-description: "Las IIFE (Immediately Invoked Function Expression) son expresiones de funciones que se ejecutan inmediatamente después de ser creadas. En este artículo veremos cómo funcionan y cómo podemos usarlas."
+description: "Qué son las IIFE (Immediately Invoked Function Expression) en JavaScript, cómo funcionan y cuándo usarlas, con ejemplos."
 pubDate: 2022-12-21
 updatedDate: 2026-11-12
 type: blog
