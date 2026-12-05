@@ -35,6 +35,7 @@ export const SITE_OWNER = {
     codepen: "https://codepen.io/baumannzone",
     mastodon: "https://techhub.social/@baumannzone",
     twitch: "https://www.twitch.tv/baumannzone",
+    platzi: "https://platzi.com/profes/baumannzone/",
     tiktok: "https://www.tiktok.com/@baumannzone",
   },
 };

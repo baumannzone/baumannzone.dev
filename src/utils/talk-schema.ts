@@ -16,8 +16,69 @@ export function talkPageDescription(talk: Talk) {
   const { title, type, event, date, description } = talk.data;
   return (
     description ??
-    `${typeLabels[type]} «${title}» de Jorge Baumann (@baumannzone) en ${event} (${date.getFullYear()}).`
+    `${typeLabels[type]} "${title}" de Jorge Baumann (@baumannzone) en ${event} (${date.getFullYear()}).`
   );
+}
+
+function youtubeId(url: string) {
+  const { hostname, pathname, searchParams } = new URL(url);
+  const host = hostname.replace(/^www\./, "");
+  let id: string | null | undefined = null;
+  if (host === "youtu.be") id = pathname.slice(1);
+  else if (host === "youtube.com") {
+    id =
+      pathname === "/watch"
+        ? searchParams.get("v")
+        : pathname.match(/^\/(?:live|embed|shorts)\/([\w-]+)/)?.[1];
+  }
+  return id && /^[\w-]{11}$/.test(id) ? id : null;
+}
+
+function isSlides({ title, url }: { title: string; url: string }) {
+  const { hostname, pathname } = new URL(url);
+  return (
+    hostname === "slides.com" ||
+    pathname.endsWith(".pdf") ||
+    /slides/i.test(title)
+  );
+}
+
+// Recordings and slides listed in the talk's links, so the entity points to them.
+function talkSubjects(talk: Talk) {
+  const { title, links = [] } = talk.data;
+  const videoIds = new Set<string>();
+  const subjects: Record<string, unknown>[] = [];
+
+  for (const link of links) {
+    const videoId = youtubeId(link.url);
+    if (videoId) {
+      if (videoIds.has(videoId)) continue;
+      videoIds.add(videoId);
+      subjects.push({
+        "@type": "VideoObject",
+        name: `${title} (vídeo)`,
+        url: `https://www.youtube.com/watch?v=${videoId}`,
+        embedUrl: `https://www.youtube.com/embed/${videoId}`,
+        thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+        inLanguage: "es",
+      });
+    } else if (isSlides(link)) {
+      subjects.push({
+        "@type": "PresentationDigitalDocument",
+        name: `${title} (slides)`,
+        url: link.url,
+        inLanguage: "es",
+      });
+    }
+  }
+  return subjects;
+}
+
+// The Meetup event page describes the same event, so it is a sameAs.
+function talkSameAs(talk: Talk) {
+  return (talk.data.links ?? [])
+    .map(({ url }) => url)
+    .filter((url) => new URL(url).hostname.endsWith("meetup.com"));
 }
 
 export function talkMainEntity(talk: Talk, site: URL | undefined) {
@@ -25,12 +86,16 @@ export function talkMainEntity(talk: Talk, site: URL | undefined) {
   const talkUrl = new URL(`/talks/${talk.id}/`, site).href;
   const day = date.toISOString().slice(0, 10);
   const performer = { "@id": personId(site) };
+  const subjects = talkSubjects(talk);
+  const sameAs = talkSameAs(talk);
   const entity = {
     "@id": `${talkUrl}#main`,
     name: title,
     url: talkUrl,
     inLanguage: "es",
     description: talkPageDescription(talk),
+    ...(subjects.length > 0 && { subjectOf: subjects }),
+    ...(sameAs.length > 0 && { sameAs }),
   };
 
   if (type === "conferencia" || type === "meetup" || type === "social") {
