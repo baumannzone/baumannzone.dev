@@ -17,7 +17,7 @@ export function personSchema(site: URL | undefined) {
     name: SITE_OWNER.name,
     alternateName: SITE_OWNER.alternateName,
     jobTitle: SITE_OWNER.jobTitle,
-    description: SITE_OWNER.description,
+    description: SITE_OWNER.summary,
     url: homeUrl(site),
     knowsAbout: SITE_OWNER.knowsAbout,
     sameAs,

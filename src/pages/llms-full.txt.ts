@@ -55,7 +55,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 ## Autor
 
-${SITE_OWNER.name} (${SITE_OWNER.alternateName}) es ${SITE_OWNER.jobTitle}. ${SITE_OWNER.description}
+${SITE_OWNER.name} (${SITE_OWNER.alternateName}) es ${SITE_OWNER.jobTitle}. ${SITE_OWNER.summary}
 
 Temas: ${SITE_OWNER.knowsAbout.join(', ')}.
 

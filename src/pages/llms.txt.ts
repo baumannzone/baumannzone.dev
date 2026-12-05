@@ -19,7 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 > Web personal y blog de ${SITE_OWNER.name} (${SITE_OWNER.alternateName}), con contenido en español sobre programación y desarrollo web.
 
-${SITE_OWNER.name} es ${SITE_OWNER.jobTitle}. ${SITE_OWNER.description}
+${SITE_OWNER.name} es ${SITE_OWNER.jobTitle}. ${SITE_OWNER.summary}
 
 El blog incluye artículos, tutoriales y demos sobre JavaScript, HTML, CSS, testing y otras herramientas de desarrollo. La web también reúne charlas, lecturas y el equipo que utiliza su autor.
 
