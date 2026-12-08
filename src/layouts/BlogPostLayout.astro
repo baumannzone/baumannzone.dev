@@ -131,7 +131,8 @@ const postUrl = new URL(`/blog/${slug}/`, Astro.site).href;
 
       {
         showComments && (
-          <div class='giscus prose prose-lg mx-auto mb-12' />
+          // min-h reserves the iframe's height so the footer doesn't jump when it loads
+          <div class='giscus prose prose-lg mx-auto mb-12 min-h-[372px]' />
         )
       }
 
