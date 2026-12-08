@@ -80,7 +80,7 @@ const postUrl = new URL(`/blog/${slug}/`, Astro.site).href;
         </div>
         <h1
           style={`view-transition-name: post-${slug}`}
-          class='text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white'
+          class='text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white [overflow-wrap:anywhere]'
         >
           {title}
         </h1>

@@ -44,6 +44,13 @@
     overflow-wrap: anywhere;
   }
 
+  /* Same for long inline code and headings. Table cells are left out: their
+     tables already scroll, and "anywhere" would squeeze the columns */
+  .prose :not(pre, td, th) > code,
+  .prose :is(h2, h3) {
+    overflow-wrap: anywhere;
+  }
+
   .line-clamp-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;
