@@ -348,6 +348,8 @@ El archivo **robots.txt** te ayuda a controlar qué se rastrea en tu sitio web, 
 - **Enlaces desde otros sitios:** Si otras webs enlazan a tus páginas "ocultas", los motores de búsqueda pueden indexarlas aunque estén bloqueadas en **robots.txt**.
 - **Cachés y versiones anteriores:** El contenido previamente indexado puede seguir apareciendo en cachés de los motores de búsqueda aunque lo hayas bloqueado más tarde.
 
+Si además quieres poner condiciones al uso que la IA hace de tu contenido, mira [RSL](/blog/rsl-el-nuevo-estandar-que-quiere-que-la-ia-pague-por-tu-contenido/). Y para revisar el resto de tu SEO técnico, tienes la [checklist para sacar 100 en Lighthouse](/blog/como-sacar-100-en-lighthouse-checklist-en-pdf/).
+
 ## Conclusión
 
 El archivo **robots.txt** es una herramienta poderosa para controlar qué contenido se rastrea en tu sitio web. No es una medida de seguridad ni sirve por sí solo para sacar páginas de los resultados de búsqueda (para eso está `noindex`), pero es la forma estándar de decirles a los buscadores y a los bots de IA por dónde pueden pasar.

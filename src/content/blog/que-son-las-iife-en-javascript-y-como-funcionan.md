@@ -312,6 +312,8 @@ La mayoría de formas alternativas no las vas a usar, ya que son formas de escri
 
 ## ¿Quieres seguir aprendiendo?
 
+Puedes seguir con la [diferencia entre motores y runtimes de JavaScript](/blog/motores-y-runtimes-de-javascript-la-diferencia-y-el-mapa-de-2026/).
+
 Ahora que sabes qué son las expresiones de función inmediatamente invocadas en JavaScript, es momento de seguir aprendiendo. Sígueme en [Instagram](https://www.instagram.com/baumannzone/) y comparte este artículo para que más personas puedan aprender JavaScript.
 
 ¿Conocías las IIFE? ¿Las has usado alguna vez? ¡Cuéntamelo en los comentarios! 👇

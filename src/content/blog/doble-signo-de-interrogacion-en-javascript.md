@@ -121,6 +121,8 @@ const userName = nickName ?? fullName ?? company ?? "Anonymous"; // ==> 'Anonymo
 
 Esto es todo lo que necesitas saber del operador de doble interrogación (`??`) en JavaScript, también conocido como operador de Nullish Coalescing u operador de Fusión Nula.
 
+Para ver cómo se comportan `null` y `undefined` al comparar, mira [doble igual vs triple igual](/blog/doble-igual-vs-triple-igual-en-javascript/).
+
 ## Fuentes
 
 - [Operador de coalescencia nula (`??`)](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing), en MDN.

@@ -156,6 +156,8 @@ console.log(url.toString());
 
 Sin dependencias, sin magia. Solo JavaScript.
 
+Y si quieres enlazar a una frase concreta de una página, mira los [fragmentos de texto en URLs](/blog/fragmentos-de-texto-en-urls-navegacion-exacta-sin-anclas/).
+
 ## Fuentes
 
 - [`Location`](https://developer.mozilla.org/es/docs/Web/API/Location), [`URLSearchParams`](https://developer.mozilla.org/es/docs/Web/API/URLSearchParams) y [`URL`](https://developer.mozilla.org/es/docs/Web/API/URL), en MDN.

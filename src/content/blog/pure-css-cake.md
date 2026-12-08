@@ -22,6 +22,8 @@ Se acercaba la fecha de mi cumpleaños, por lo que decidí crear este delicioso 
 
 ![Pure CSS cake](../../assets/blog/pure-css-cake/cake.png)
 
+Tengo más ejemplos en [Dibujar con CSS](/blog/dibujar-con-css/).
+
 ### Enlaces de interés:
 
 - Instagram Video: [https://www.instagram.com/tv/CKgQoMnI_PZ/](https://www.instagram.com/tv/CKgQoMnI_PZ/)

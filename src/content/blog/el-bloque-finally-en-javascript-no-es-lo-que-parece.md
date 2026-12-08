@@ -114,6 +114,8 @@ El bloque `finally` en JavaScript es útil para asegurarse de que ciertos pasos 
 
 Si usas ESLint, la regla `no-unsafe-finally` detecta justo esto: un `return`, `throw`, `break` o `continue` dentro de `finally`.
 
+Si te gustan estas rarezas, mira [por qué `every()` devuelve `true` en un array vacío](/blog/por-que-every-devuelve-true-en-un-array-vacio/).
+
 Bueno saberlo, ¿no crees?
 
 ## Fuentes

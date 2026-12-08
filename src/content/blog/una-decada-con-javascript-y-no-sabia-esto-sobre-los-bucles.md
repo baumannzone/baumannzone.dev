@@ -128,6 +128,8 @@ buscarPareja(5); // [2, 3]
 
 Y si lo que recorres son arrays, métodos como `find()` o `some()` ya se detienen solos en cuanto encuentran lo que buscan.
 
+Sobre `every()`, mira [por qué devuelve `true` en un array vacío](/blog/por-que-every-devuelve-true-en-un-array-vacio/).
+
 ## Conclusión
 
 Sí, JavaScript tiene su propia versión ligera del _GOTO_: las **sentencias etiquetadas** o labeled statements.

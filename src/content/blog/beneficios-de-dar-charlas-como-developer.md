@@ -162,6 +162,8 @@ Además, cada charla te pone delante de gente con tus mismos intereses, y de ah�
 
 Si estás empezando, no busques perfección: elige un tema que te guste, prepara una versión corta y pruébala en un entorno pequeño. A partir de ahí, itera con feedback y vuelve a subirte al escenario.
 
+Si quieres ver ejemplos, aquí tienes [las charlas que he dado](/talks/).
+
 ### Recurso final (muy recomendado)
 
 Si quieres cerrar este artículo con una idea práctica y aplicable desde hoy, el vídeo "4 Tips To Improve Your Public Speaking" de Motivation2Study merece muchísimo la pena:

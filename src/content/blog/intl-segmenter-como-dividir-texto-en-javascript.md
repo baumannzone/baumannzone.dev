@@ -197,6 +197,8 @@ Si alguna vez has hecho un contador de caracteres con un límite (como el de un 
 
 Si solo tienes que partir una cadena simple y controlada, como un CSV o un `"a,b,c"`, `split()` sigue siendo suficiente. En cuanto el texto lo escribe una persona, con su puntuación, sus espacios dobles, su idioma y sus emojis, `Intl.Segmenter` es la opción robusta.
 
+Si te interesa cambiar dependencias por APIs nativas, mira los [paquetes de npm que Node.js ya no necesita](/blog/paquetes-de-npm-que-node-ya-no-necesita-en-2026/).
+
 Es una de esas APIs nativas de las que casi nadie habla, pero que cuando la descubres piensas: *vale, esto debería haberlo conocido antes*.
 
 ## Fuentes

@@ -135,6 +135,8 @@ width: round(to-zero, -137px, 50px); /* ==> -100px */
 
 ---
 
+Otra propiedad para afinar medidas es [`text-box`](/blog/text-box-en-css-recorta-el-espacio-sobrante-del-texto/), que recorta el espacio sobrante del texto.
+
 🚀 Ahora que ya conoces `round()`, ¿cómo lo aplicarías en tu CSS? Deja tu comentario abajo 👇.
 
 ## Fuentes

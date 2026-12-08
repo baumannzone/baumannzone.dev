@@ -106,6 +106,8 @@ Lo que sube de valor es justo lo que la IA no hace bien: entender el problema, d
 
 Así que mi consejo es el de siempre, pero con más urgencia: aprende a supervisar agentes como si fuera parte de tu trabajo (porque lo es), y no dejes de entender el código que firmas.
 
+Si además quieres entender qué hay debajo, tienes esta lista de [cursos de machine learning gratis](/blog/cursos-de-machine-learning-gratis/).
+
 ¿Tú qué ves en tu equipo? ¿Más código, más releases, o solo más ruido? Te leo en los comentarios.
 
 ## Fuentes

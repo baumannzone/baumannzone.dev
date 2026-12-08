@@ -251,6 +251,8 @@ Lo importante es que, sin importar qué herramienta uses, `package.json` sigue s
 
 `package.json` es un archivo esencial en casi cualquier proyecto de JavaScript. Asegúrate de entender cómo funciona y qué propiedades puedes añadir para mejorar la calidad de tu proyecto.
 
+Y antes de añadir otra dependencia, revisa los [paquetes de npm que Node.js ya no necesita](/blog/paquetes-de-npm-que-node-ya-no-necesita-en-2026/).
+
 ## Fuentes
 
 - [package.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/), la referencia completa de todos los campos en la documentación de npm (en inglés).

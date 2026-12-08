@@ -33,7 +33,7 @@ No hace falta registrarse ni dejar el correo: el enlace descarga el archivo dire
 - **Rendimiento**: imágenes, fuentes, JavaScript, CSS y servidor, con una tabla de las métricas y el valor a partir del cual se ponen en verde.
 - **Accesibilidad**: contraste, textos alternativos, etiquetas, encabezados y zonas táctiles.
 - **Buenas prácticas**: HTTPS, consola sin errores, permisos y cabeceras de seguridad.
-- **SEO**: título, descripción, canonical, `robots.txt` y enlaces rastreables.
+- **SEO**: título, descripción, canonical, [`robots.txt`](/blog/controla-lo-que-los-motores-de-busqueda-rastrean-en-tu-web-guia-practica-de-robots-txt/) y enlaces rastreables.
 - **El `<head>` mínimo** de cualquier página, listo para copiar.
 - **Un extra sobre Agentic Browsing**, la categoría experimental que Lighthouse 13.3 añadió para medir si los agentes de IA pueden usar tu web.
 

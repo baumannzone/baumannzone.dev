@@ -110,4 +110,6 @@ Empezó como un curso de procesamiento del lenguaje natural (NLP) y ahora se cen
 
 Cada curso cubre una parte distinta del campo, así que juntos te dan unas bases muy sólidas para seguir con cursos más avanzados.
 
+Y si te preguntas cómo afecta todo esto al trabajo, mira [qué dicen los datos sobre la IA y el empleo](/blog/la-ia-y-el-empleo-de-los-ingenieros-de-software-que-dicen-los-datos/).
+
 Si tienes alguna pregunta, déjamela en los comentarios.

@@ -139,6 +139,8 @@ Con `$watch('$store.pagination.currentPage', ...)` la lista vuelve a pedir las n
 
 Hacía tiempo que quería crear un clon de Hacker News, ¡y por fin lo hice! Si quieres crear algo rápido, minimalista y sin montar un proyecto entero, **Alpine.js** y **Tailwind CSS** son un buen combo. Este clon es la prueba: un par de archivos HTML, un archivo de JavaScript con las funciones para pedir los datos y poco más.
 
+Para cosas pequeñas, a veces ni siquiera necesitas JavaScript: mira los [popovers nativos en HTML](/blog/popovers-nativos-en-html-sin-una-linea-de-javascript/).
+
 ¿Te animas a probarlo? Clona [el repositorio](https://github.com/baumannzone/hacker-news-alpine) o échale un vistazo a [la versión en vivo](https://hacker-news-alpine.vercel.app/).
 
 👉 ¿Te gustó? 🤩 ¡Dame una estrellita en GitHub!

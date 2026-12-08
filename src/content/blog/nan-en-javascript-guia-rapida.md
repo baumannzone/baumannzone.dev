@@ -28,6 +28,8 @@ JavaScript tiene la propiedad global `NaN` y dos funciones para verificar valore
 - Es de tipo número: `typeof NaN === 'number'`
 - `NaN` es distinto de `NaN`: `NaN === NaN` es `false`
 
+Para entender la diferencia entre `==` y `===`, mira [doble igual vs triple igual](/blog/doble-igual-vs-triple-igual-en-javascript/).
+
 ### Función `isNaN()`
 
 - Verifica si el valor es `NaN` después de convertirlo a un número

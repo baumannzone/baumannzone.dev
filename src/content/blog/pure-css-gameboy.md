@@ -632,6 +632,8 @@ btnOFF.onclick = function () {
 
 Puedes ver el código completo en este repositorio de GitHub: [https://github.com/baumannzone/gameboy-css](https://github.com/baumannzone/gameboy-css).
 
+Tengo más ejemplos en [Dibujar con CSS](/blog/dibujar-con-css/).
+
 ¡Esto es todo, developers! Hay muchas formas de dibujar una Game Boy con CSS, en esta ocasión hemos optado por hacerlo así, pero no es la única.
 
 ¿Cuál es la tuya? ¿Has hecho alguna vez algo parecido? ¡Cuéntamelo en los comentarios!

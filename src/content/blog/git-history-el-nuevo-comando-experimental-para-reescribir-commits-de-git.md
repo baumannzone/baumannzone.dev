@@ -98,4 +98,6 @@ git history fixup 3b7e910 --update-refs=head
 
 Evita reescribir commits que ya hayas compartido: como cambian los hashes, necesitarías un push forzado y romperías el historial local de tus compañeros. Para empezar, pruébalo en una rama local.
 
+Si prefieres una interfaz gráfica, en [Git Tower](/blog/git-tower-el-gui-de-git-mas-potente-para-macos-y-windows/) los commits se reordenan arrastrándolos.
+
 Aun con sus limitaciones, me gusta la dirección: en lugar de editar una lista de `pick` y recordar qué palabra va en cada línea, dices directamente lo que quieres (corregir, renombrar, dividir o eliminar). Reescribir el historial de Git da un poco menos de miedo.

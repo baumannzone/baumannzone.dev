@@ -95,6 +95,8 @@ Sin embargo, con 122 bits aleatorios hay unos 5,3 × 10³⁶ UUIDs de versión 4
 
 En resumen, `crypto.randomUUID()` te da un UUID de versión 4 en una línea y sin dependencias, siempre que la página se sirva por HTTPS. Un UUID es un número de 128 bits con un formato estándar que incluye su versión y su variante, y en la versión 4 el resto son bits aleatorios, suficientes para que en la práctica no se repita nunca.
 
+No es el único caso en el que ya no hace falta instalar nada: aquí tienes más [paquetes de npm que Node.js ya no necesita](/blog/paquetes-de-npm-que-node-ya-no-necesita-en-2026/).
+
 ## Fuentes
 
 - [`Crypto.randomUUID()`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID), en MDN (en inglés), con la tabla de compatibilidad de navegadores.

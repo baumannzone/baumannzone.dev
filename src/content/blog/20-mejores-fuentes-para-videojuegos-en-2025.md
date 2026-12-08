@@ -179,4 +179,6 @@ Guava Candy es una fuente en mayúsculas que transmite diversión y alegría.
 
 Antes de enamorarte de una, mira la licencia. "Gratis para uso personal" significa que no puedes usarla en un juego que vendas o publiques con anuncios sin comprar la licencia comercial.
 
+Si estás haciendo un juego para la web, aquí tienes [un juego hecho solo con CSS](/blog/el-juego-del-unicornio/).
+
 ¿Echas en falta alguna fuente en la lista? Déjala en los comentarios.

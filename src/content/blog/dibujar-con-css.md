@@ -101,6 +101,8 @@ Aquí tienes algunos ejemplos de dibujos con CSS que he hecho a lo largo de los 
 - Pure CSS Squid Game Soldier: https://codepen.io/baumannzone/full/NWvyZgy
   ![Pure CSS Squid Game Soldier](../../assets/blog/dibujar-con-css/squid-game.png)
 
+Otros tres están contados con más detalle: la [Game Boy](/blog/pure-css-gameboy/), la [tarta de cumpleaños](/blog/pure-css-cake/) y [el juego del unicornio](/blog/el-juego-del-unicornio/).
+
 Por ultimo, un listado de proyectos en codepen con algunos de los mejores dibujos con CSS que he hecho: https://codepen.io/collection/AOYoNV
 
 ## ¿Quién más dibuja con CSS?

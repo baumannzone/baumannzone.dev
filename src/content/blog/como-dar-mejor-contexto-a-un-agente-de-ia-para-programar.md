@@ -42,6 +42,8 @@ Hoy en día, este tipo de prácticas aplican a herramientas avanzadas como **Cur
 
 Todas estas soluciones comparten una misma base: su rendimiento depende directamente del contexto que reciben. Entender cómo alimentar correctamente ese contexto es lo que marca la diferencia entre obtener resultados mediocres o soluciones realmente útiles desde el primer intento.
 
+Un ejemplo de lo que hacen hoy los agentes: [cuatro de ellos se han pasado Minecraft escribiendo JavaScript](/blog/cuatro-agentes-de-ia-se-han-pasado-minecraft-escribiendo-javascript/).
+
 En otras palabras: no estás "hablando con una IA", estás **definiendo el entorno en el que piensa**.
 
 Si mejoras esto, no necesitarás mejores prompts: harás menos intentos.
