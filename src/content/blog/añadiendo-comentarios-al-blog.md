@@ -64,7 +64,7 @@ No es la solución perfecta. La app de Utterances necesita permiso de escritura 
 
 ## Ojo: Utterances lleva años sin mantenimiento
 
-El repositorio de Utterances no recibe cambios desde febrero de 2022. Hoy sigue funcionando, y es lo que ves aquí abajo, pero si algo se rompe no hay nadie al otro lado para arreglarlo. Tenlo en cuenta antes de montarlo en un proyecto nuevo.
+El repositorio de Utterances no recibe cambios desde febrero de 2022. Hoy sigue funcionando, pero si algo se rompe no hay nadie al otro lado para arreglarlo. Por eso [he migrado los comentarios de este blog a Giscus](/blog/he-migrado-los-comentarios-del-blog-de-utterances-a-giscus/). Tenlo en cuenta antes de montarlo en un proyecto nuevo.
 
 Venga, deja tu primer comentario aquí abajo y dime qué te parece Utterances. ¿Lo conocías? ¿Lo has usado alguna vez?
 
