@@ -35,7 +35,7 @@ Aunque el camino no fue fácil, el resultado final fue muy satisfactorio. ¡Mira
 
 ## ¿Por qué haces dibujos con CSS?
 
-Si quieres saber por qué hago dibujos con CSS, te lo explico en este [artículo](../../assets/blog/dibujar-con-css/).
+Si quieres saber por qué hago dibujos con CSS, te lo explico en este [artículo](/blog/dibujar-con-css/).
 
 ---
 
