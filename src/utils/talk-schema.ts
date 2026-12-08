@@ -45,18 +45,22 @@ function isSlides({ title, url }: { title: string; url: string }) {
 
 // Recordings and slides listed in the talk's links, so the entity points to them.
 function talkSubjects(talk: Talk) {
-  const { title, links = [] } = talk.data;
+  const { title, event, links = [] } = talk.data;
   const videoIds = new Set<string>();
   const subjects: Record<string, unknown>[] = [];
 
   for (const link of links) {
     const videoId = youtubeId(link.url);
     if (videoId) {
-      if (videoIds.has(videoId)) continue;
+      // Google requires uploadDate, so a video without it is left out
+      if (!link.uploadDate || videoIds.has(videoId)) continue;
       videoIds.add(videoId);
       subjects.push({
         "@type": "VideoObject",
-        name: `${title} (vídeo)`,
+        // The event keeps the name unique when a talk is given twice
+        name: `${title} · ${event} (vídeo)`,
+        description: talkPageDescription(talk),
+        uploadDate: link.uploadDate,
         url: `https://www.youtube.com/watch?v=${videoId}`,
         embedUrl: `https://www.youtube.com/embed/${videoId}`,
         thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,

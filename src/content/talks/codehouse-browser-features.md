@@ -7,6 +7,7 @@ description: "Descubre las características ocultas y sorprendentes que tu naveg
 links:
   - title: "Video de la charla"
     url: "https://youtu.be/svQ8Abn2Ms0?si=8FDgXPVOjzQ_u9Da"
+    uploadDate: "2021-01-26T12:09:07-08:00"
   - title: "Anuncio en Twitter"
     url: "https://x.com/CodeHouseLearn/status/1349703474687193093"
   - title: "Slides de la presentación"

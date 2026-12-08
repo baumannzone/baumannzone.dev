@@ -11,6 +11,7 @@ links:
     url: "https://x.com/CodemoMadrid/status/1760267511231119545"
   - title: "Grabación"
     url: "https://www.youtube.com/watch?v=7-8D80fG3eg"
+    uploadDate: "2024-06-24T08:18:21-07:00"
 ---
 
 ![No necesitas una APP para hacer eso](../../assets/talks/no-necesitas-una-app/main.png)

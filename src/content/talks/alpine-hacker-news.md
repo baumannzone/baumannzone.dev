@@ -11,6 +11,7 @@ links:
     url: "https://x.com/campsiteacademy/status/1631266787911254017"
   - title: "Grabación del workshop"
     url: "https://www.youtube.com/watch?v=n7E5Go0I2fs"
+    uploadDate: "2023-03-14T04:21:29-07:00"
 ---
 
 En este workshop, construimos un clon de Hacker News utilizando Alpine.js y Tailwind CSS desde cero.

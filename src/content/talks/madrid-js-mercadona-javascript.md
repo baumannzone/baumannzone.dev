@@ -9,6 +9,7 @@ links:
     url: "https://www.meetup.com/es-ES/madridjs/events/314889749"
   - title: "Directo en YouTube"
     url: "https://www.youtube.com/live/SewBHElK2t8"
+    uploadDate: "2026-05-28T23:43:02-07:00"
   - title: "Slides de la presentación"
     url: "https://www.baumannzone.dev/talks/madrid-js-mercadona-javascript/madrid-js-mercadona-2026.pdf"
 ---

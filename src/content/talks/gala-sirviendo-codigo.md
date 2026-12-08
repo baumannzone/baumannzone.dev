@@ -9,6 +9,7 @@ links:
     url: "https://www.linkedin.com/posts/sirviendo-codigo_embajadores-galasc-activity-7384109561361874944-X9JC?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAxuXc4Beq6zcnYIPhw9HtRtbMUcYvnrVq4"
   - title: "Video de la Gala en YouTube"
     url: "https://www.youtube.com/live/g8-9nlxe8a0"
+    uploadDate: "2025-10-16T12:16:46-07:00"
 ---
 
 En octubre de 2025 tuve el honor de presentar la Gala de Sirviendo Código junto con Rafa Gómez, de Codely. Un evento especial creado por y para la comunidad de desarrolladores, donde se reconocieron los logros más destacados del sector tech.

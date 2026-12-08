@@ -37,6 +37,8 @@ const talks = defineCollection({
         z.object({
           title: z.string(),
           url: z.url(),
+          // YouTube videos only: without it there is no VideoObject. Quote it.
+          uploadDate: z.iso.datetime({ offset: true }).optional(),
         }),
       )
       .optional(),

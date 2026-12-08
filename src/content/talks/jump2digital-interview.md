@@ -11,6 +11,7 @@ links:
     url: "https://x.com/BDTalent/status/1655564594209800192"
   - title: "Grabación de la entrevista"
     url: "https://www.youtube.com/watch?v=ssyY7AdGS_8&t=2730s"
+    uploadDate: "2023-05-09T06:52:36-07:00"
 ---
 
 ![Entrevista Jump2Digital](../../assets/talks/jump2digital-interview/main.png)
