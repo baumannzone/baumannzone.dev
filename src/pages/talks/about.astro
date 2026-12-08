@@ -1,6 +1,7 @@
 ---
 import DefaultLayout from "../../layouts/DefaultLayout.astro";
 import JsonLd from "../../components/JsonLd.astro";
+import SpeakerCta from "../../components/SpeakerCta.astro";
 import { SITE_DESCRIPTION } from "../../consts";
 import {
   breadcrumbSchema,
@@ -231,5 +232,7 @@ const jsonLd = {
         honorarios. Entonces sí, puede que muerda.)
       </p>
     </div>
+
+    <SpeakerCta showConditions={false} />
   </div>
 </DefaultLayout>

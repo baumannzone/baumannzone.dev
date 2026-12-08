@@ -2,6 +2,7 @@
 import Layout from "../../layouts/DefaultLayout.astro";
 import { getCollection, render } from "astro:content";
 import JsonLd from "../../components/JsonLd.astro";
+import SpeakerCta from "../../components/SpeakerCta.astro";
 import { breadcrumbSchema, personSchema } from "../../utils/schema";
 import { talkMainEntity, talkPageDescription } from "../../utils/talk-schema";
 
@@ -86,6 +87,8 @@ const jsonLd = {
           </div>
         )
       }
+
+      <SpeakerCta />
     </article>
   </div>
 </Layout>
