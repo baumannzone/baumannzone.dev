@@ -135,15 +135,16 @@ const links = [
     const isExpanded =
       mobileMenuButton?.getAttribute("aria-expanded") === "true";
 
-    if (isHidden) {
-      mobileMenu?.classList.remove("hidden");
+    if (isHidden && mobileMenu) {
+      mobileMenu.classList.remove("hidden");
       // Force a reflow to ensure the transition works
-      mobileMenu?.offsetHeight;
-      mobileMenu?.classList.add("h-[280px]");
+      mobileMenu.offsetHeight;
+      // Measured so adding links never clips the menu (+1 for the top border)
+      mobileMenu.style.height = `${mobileMenu.scrollHeight + 1}px`;
       mobileMenuButton?.setAttribute("aria-expanded", "true");
-      mobileMenu?.setAttribute("aria-hidden", "false");
+      mobileMenu.setAttribute("aria-hidden", "false");
     } else {
-      mobileMenu?.classList.remove("h-[280px]");
+      if (mobileMenu) mobileMenu.style.height = "";
       mobileMenuButton?.setAttribute("aria-expanded", "false");
       mobileMenu?.setAttribute("aria-hidden", "true");
       // Wait for the transition to complete before hiding
