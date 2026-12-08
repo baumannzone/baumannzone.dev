@@ -45,7 +45,7 @@ Esta es una de las funcionalidades que más me gustan de Git Tower. La que más 
 También puedes deshacer un merge, un rebase, el borrado de una rama o los cambios que has descartado de un archivo.
 
 <figure>
-<video width="100%" controls loop autoplay muted>
+<video width="100%" controls loop muted playsinline preload="none" style="aspect-ratio: 1470 / 830" poster="https://res.cloudinary.com/baumannzone/video/upload/so_0,q_auto,w_1280/v1738190748/BlogBaumannzone.dev/git-tower-cmd-z.jpg">
   <source src="https://res.cloudinary.com/baumannzone/video/upload/v1738190748/BlogBaumannzone.dev/git-tower-cmd-z.mp4" type="video/mp4">
 </video>
 <figcaption>En el video se muestra cómo se crea una rama y con <code>⌘ + Z</code> se deshace la acción, haciendo que la rama desaparezca. Si luego cambias de opinión y deseas conservar la rama, puedes pulsar <code>Shift + ⌘ + Z</code> para rehacerla.</figcaption>
@@ -66,7 +66,7 @@ Una de las características más irresistibles de [Git Tower](https://www.git-to
 - Quieres abrir una pull request: arrastra la rama a la sección de pull requests
 
 <figure>
-<video width="100%" controls loop autoplay muted>
+<video width="100%" controls loop muted playsinline preload="none" style="aspect-ratio: 16 / 9" poster="https://res.cloudinary.com/baumannzone/video/upload/so_0,q_auto,w_1280/v1738259325/BlogBaumannzone.dev/git-tower-drag-and-drop.jpg">
   <source src="https://res.cloudinary.com/baumannzone/video/upload/v1738259325/BlogBaumannzone.dev/git-tower-drag-and-drop.mp4" type="video/mp4">
 </video>
 <figcaption>Arrastrar y soltar commits en Git Tower para hacer cherry-pick o cambiar su orden en el historial.</figcaption>
