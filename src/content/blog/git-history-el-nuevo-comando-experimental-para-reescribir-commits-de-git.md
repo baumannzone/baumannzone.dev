@@ -84,7 +84,7 @@ No puedes eliminar el commit raíz ni un commit de merge. Si reaplicar los desce
 
 ## Antes de usarlo
 
-El comando sigue siendo experimental y la [documentación oficial](https://git-scm.com/docs/git-history) avisa de que su comportamiento puede cambiar.
+El comando sigue siendo experimental y la documentación oficial avisa de que su comportamiento puede cambiar.
 
 Todas estas operaciones reescriben el historial: el commit que tocas y todos sus descendientes reciben hashes nuevos.
 
@@ -101,3 +101,8 @@ Evita reescribir commits que ya hayas compartido: como cambian los hashes, neces
 Si prefieres una interfaz gráfica, en [Git Tower](/blog/git-tower-el-gui-de-git-mas-potente-para-macos-y-windows/) los commits se reordenan arrastrándolos.
 
 Aun con sus limitaciones, me gusta la dirección: en lugar de editar una lista de `pick` y recordar qué palabra va en cada línea, dices directamente lo que quieres (corregir, renombrar, dividir o eliminar). Reescribir el historial de Git da un poco menos de miedo.
+
+## Fuentes
+
+- [Documentación de `git history`](https://git-scm.com/docs/git-history), con los subcomandos y sus limitaciones.
+- [Notas de la versión Git 2.56](https://github.com/git/git/blob/master/Documentation/RelNotes/2.56.0.adoc), donde llega `drop`.

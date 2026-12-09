@@ -93,4 +93,7 @@ Funciona en los navegadores actuales y no depende de los tokens `Channel`. Aun a
 
 Son el mismo rojo con dos trabajos distintos. Ahora me parece obvio, pero descubrirlo me costó un buen rato en las DevTools.
 
-Puedes consultar más detalles en la [documentación de los tokens de canal de MUI](https://mui.com/material-ui/customization/css-theme-variables/usage/#color-channel-tokens) y en su [guía de color nativo](https://mui.com/material-ui/migration/upgrade-to-native-color/#remove-usage-of-channel-tokens).
+## Fuentes
+
+- [Tokens de canal en la documentación de MUI](https://mui.com/material-ui/customization/css-theme-variables/usage/#color-channel-tokens).
+- [Guía de color nativo de MUI](https://mui.com/material-ui/migration/upgrade-to-native-color/#remove-usage-of-channel-tokens), sobre qué cambia con `nativeColor`.

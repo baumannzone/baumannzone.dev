@@ -44,3 +44,8 @@ Un ejemplo de lo que hacen hoy los agentes: [cuatro de ellos se han pasado Minec
 En otras palabras: no estás "hablando con una IA", estás **definiendo el entorno en el que piensa**.
 
 Si mejoras esto, no necesitarás mejores prompts: harás menos intentos.
+
+## Fuentes
+
+- [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows), sobre cómo se acumula cada turno en la ventana de contexto.
+- [Flujos de trabajo habituales en Claude Code](https://code.claude.com/docs/en/common-workflows), con el uso de imágenes y del Plan Mode.
