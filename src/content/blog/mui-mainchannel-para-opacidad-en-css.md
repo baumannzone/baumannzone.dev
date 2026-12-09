@@ -14,7 +14,9 @@ relatedPosts:
   - "personaliza-como-se-ven-los-objetos-en-las-devtools"
 ---
 
-Estaba trabajando en un proyecto de React con Material UI (MUI) y, como siempre, [revisé el código que me había generado la IA](/blog/la-ia-y-el-empleo-de-los-ingenieros-de-software-que-dicen-los-datos/). Ahí me encontré con estas dos líneas:
+En las variables CSS de Material UI (MUI), `main` es un color completo, como `#e81010`, y `mainChannel` son sus canales RGB separados por espacios, como `232 16 16`. `main` se usa tal cual y `mainChannel` va dentro de `rgb()` cuando quieres añadirle opacidad.
+
+Lo aprendí en un proyecto de React, [revisando el código que me había generado la IA](/blog/la-ia-y-el-empleo-de-los-ingenieros-de-software-que-dicen-los-datos/). Ahí me encontré con estas dos líneas:
 
 ```css
 border-top: 2px solid var(--mui-palette-error-main);

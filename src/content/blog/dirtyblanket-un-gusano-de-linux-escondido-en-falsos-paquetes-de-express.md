@@ -9,9 +9,7 @@ relatedPosts:
   - "entendiendo-package-json-una-guia-para-dummies"
 ---
 
-Escribes `npm install`, te equivocas en una letra y, sin enterarte, acabas de regalarle una shell de tu máquina a un desconocido. Y de paso, tus claves SSH, tus servidores y los paquetes que mantienes en npm.
-
-Eso es, resumido, lo que hace **DirtyBlanket**, una campaña descubierta por [SafeDep](https://safedep.io/dirtyblanket-express-impersonation-npm/) a finales de septiembre de 2026.
+**DirtyBlanket** es un gusano de Linux que llega en paquetes falsos de npm que imitan a Express y React. Si instalas uno por error, un desconocido consigue una shell en tu máquina, tus claves SSH, tus servidores y los paquetes que mantienes en npm. SafeDep lo descubrió a finales de septiembre de 2026.
 
 ## Qué ha pasado
 

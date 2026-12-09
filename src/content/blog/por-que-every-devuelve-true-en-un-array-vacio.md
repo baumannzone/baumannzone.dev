@@ -10,7 +10,15 @@ relatedPosts:
   - "doble-igual-vs-triple-igual-en-javascript"
 ---
 
-Abres un formulario para enviar un PDF. Todavía no has elegido ningún archivo y el botón de enviar ya está activo. La validación parece bastante razonable:
+`every()` devuelve `true` en un array vacío porque solo devuelve `false` cuando encuentra un elemento que no cumple la condición. Un array vacío no tiene elementos, así que nunca encuentra ninguno. Da igual que la función que le pases devuelva **siempre** `false`:
+
+```js
+[].every(() => false); // true 🤨
+```
+
+Tu función ni siquiera se ejecuta: si le pones un `console.log` dentro, la consola se queda vacía. Esto tiene nombre, verdad vacía, y más abajo te explico por qué tiene sentido.
+
+Donde se convierte en un bug es, por ejemplo, en un formulario para enviar un PDF. Todavía no se ha elegido ningún archivo y el botón de enviar ya está activo:
 
 ```js
 const archivos = [];
@@ -19,15 +27,7 @@ const esPDF = archivo => archivo.type === "application/pdf";
 archivos.every(esPDF); // true
 ```
 
-Ahora, el caso extremo: ¿qué pasa si la función que le pasas devuelve **siempre** `false`?
-
-```js
-[].every(() => false); // true 🤨
-```
-
-Con esa línea arranca [JavaScript WTF](/tags/javascript-wtf/), una serie sobre las rarezas del lenguaje.
-
-La respuesta corta: `every()` solo devuelve `false` cuando encuentra un elemento que no cumple la condición. Un array vacío no tiene elementos, así que nunca encuentra ninguno y devuelve `true`. Tu función ni siquiera se ejecuta: si le pones un `console.log` dentro, la consola se queda vacía. Esto tiene nombre, verdad vacía, y más abajo te explico por qué tiene sentido.
+Con este caso arranca [JavaScript WTF](/tags/javascript-wtf/), una serie sobre las rarezas del lenguaje.
 
 ## ¿Cómo funciona `every()` por dentro?
 

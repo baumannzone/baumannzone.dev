@@ -12,13 +12,13 @@ relatedPosts:
   - "como-obtener-la-url-actual-con-javascript-y-sacarle-provecho"
 ---
 
-Siete `http://` seguidos, separados únicamente por una `@`, un `?` y un `#`:
+Sí, esta cadena con siete `http://` es **una URL válida**:
 
 ```text
 http://http://http://@http://http://?http://#http://
 ```
 
-Parece una cadena rota por un error de concatenación, pero es **una URL completamente válida**. Los navegadores la aceptan, el constructor `new URL()` de JavaScript la procesa sin lanzar ningún error y `curl` también.
+Los navegadores la aceptan, y el constructor `new URL()` de JavaScript y `curl` la procesan sin lanzar ningún error. El primer `http:` es el protocolo, el segundo `http` es el nombre del host y todo lo demás se reparte entre la ruta, la query y el fragmento.
 
 ## Cómo la lee el navegador
 

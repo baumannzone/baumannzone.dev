@@ -12,9 +12,7 @@ relatedPosts:
   - "fragmentos-de-texto-en-urls-navegacion-exacta-sin-anclas"
 ---
 
-Pulsas un enlace en una web desde el móvil y se abre la aplicación de mensajes con el número del destinatario y el texto ya escritos, listos para darle a enviar. Sin pasar por WhatsApp, sin copiar el teléfono al portapapeles y [sin una línea de JavaScript](/blog/acordeones-nativos-en-html-sin-una-linea-de-javascript/).
-
-Eso es lo que hace el [esquema de URL](/blog/http-http-http-es-una-url-valida/) `sms:`, el equivalente a `mailto:` o `tel:` para mensajes de texto, estandarizado en la [RFC 5724](https://www.rfc-editor.org/rfc/rfc5724.html).
+El [esquema de URL](/blog/http-http-http-es-una-url-valida/) `sms:` es el equivalente a `mailto:` o `tel:` para mensajes de texto. Un enlace con él abre la aplicación de mensajes del móvil con el número del destinatario y el texto ya escritos, [sin una línea de JavaScript](/blog/acordeones-nativos-en-html-sin-una-linea-de-javascript/). Está estandarizado en la RFC 5724.
 
 ## Cómo funciona
 

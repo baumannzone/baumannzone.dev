@@ -11,10 +11,7 @@ relatedPosts:
   - "rsl-el-nuevo-estandar-que-quiere-que-la-ia-pague-por-tu-contenido"
 ---
 
-Los asistentes de programación con IA son increíblemente potentes… pero también increíblemente sensibles al contexto.
-Muchas veces no fallan porque el modelo sea malo, sino porque le estamos dando **el contexto equivocado**.
-
-Aquí tienes consejos prácticos para dar mejor contexto al trabajar con asistentes de código con IA:
+Para dar mejor contexto a un agente de IA, pide cosas concretas, abre o menciona los archivos relevantes, adjunta capturas cuando ayuden, empieza una conversación nueva al cambiar de tarea y dale un plan en las tareas complejas. Muchas veces no falla porque el modelo sea malo, sino porque le estamos dando **el contexto equivocado**.
 
 ## Sé específico en tus prompts 
 Las instrucciones vagas producen resultados vagos. En lugar de "_arregla esto_", di "_arregla el `undefined is not a function` en el flujo de registro de usuarios_". Una intención clara le da al modelo un objetivo mejor.

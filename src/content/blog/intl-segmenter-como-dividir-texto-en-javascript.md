@@ -13,7 +13,7 @@ relatedPosts:
   - "doble-igual-vs-triple-igual-en-javascript"
 ---
 
-A simple vista, dividir un texto en JavaScript parece trivial. Tienes `split()`, separas por espacios y listo, ¿no?
+`Intl.Segmenter` es la API nativa de JavaScript para dividir un texto en frases, palabras o caracteres visibles siguiendo las reglas de cada idioma. Hace falta porque `split()` solo corta por el separador que le indicas:
 
 ```js
 const message = "Según la  IA, esto estaba resuelto. Según producción, no.";
@@ -25,7 +25,7 @@ message.split(" ");
 // ]
 ```
 
-Y aquí ya empiezan los problemas:
+Eso da varios problemas:
 
 * La puntuación se queda pegada a las palabras.
 * Dos espacios seguidos generan elementos vacíos.
@@ -33,11 +33,9 @@ Y aquí ya empiezan los problemas:
 * Si quieres separar frases, la cosa empeora todavía más.
 * Y si trabajas con otros idiomas o con emojis, `split()` se queda corto.
 
-Por suerte, JavaScript tiene una API nativa para esto: `Intl.Segmenter`.
-
 ## Qué es `Intl.Segmenter`
 
-`Intl.Segmenter` divide texto en frases, palabras o grafemas (los caracteres que ves en pantalla). Y aquí está la gracia: lo hace siguiendo las reglas de segmentación de cada idioma, no buscando un carácter separador.
+`Intl.Segmenter` tiene tres niveles de división: frases, palabras y grafemas (los caracteres que ves en pantalla). Para cortar no busca un carácter separador, sino que aplica las reglas de segmentación del idioma que le indiques.
 
 Funciona en todos los navegadores modernos y en Node.js. Firefox fue el último en añadirla, en la versión 125 (abril de 2024), así que hoy es [Baseline](https://web.dev/baseline) ampliamente disponible.
 
