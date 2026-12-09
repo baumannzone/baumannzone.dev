@@ -1,7 +1,8 @@
 ---
 title: "RIP styled-components: 2016–2025 💅"
-description: "Una despedida breve para una herramienta que nunca terminó de convencerme. No habrá más features y tampoco lágrimas."
+description: "styled-components entró en mantenimiento en 2025 y en 2026 ha vuelto a publicar versiones, con soporte para server components. A mí sigue sin convencerme."
 pubDate: 2025-04-14
+updatedDate: 2026-12-08
 tags:
   - JavaScript
   - Tools
@@ -11,13 +12,15 @@ relatedPosts:
 ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=RIP%20styled-components%3A%202016%E2%80%932025%20%F0%9F%92%85&tags=JavaScript,Tools"
 ---
 
-**Styled-components**, esa pequeña gran herramienta que alguna vez se sintió como magia en React, ha sido oficialmente enviada al _modo maintenance_ (el 17 de marzo de 2025).
+> **Actualización (diciembre de 2026):** styled-components ya no está parado. En marzo de 2026, Evan Jacobs anunció que había conseguido que funcione con server components, y desde entonces ha seguido publicando versiones (la 6.7.0 es de noviembre). El resto del post es de abril de 2025, salvo el último apartado, que he revisado.
 
-Fin del soporte. No del todo inesperado. Algunos lo usaron, otros lo amaron. Yo solo lo toleré.
+**Styled-components**, esa pequeña gran herramienta que alguna vez se sintió como magia en React, fue enviada oficialmente al _modo maintenance_ el 17 de marzo de 2025.
 
-Sin anuncios rimbombantes ni despedidas grandilocuentes. Solo una [nota](https://opencollective.com/styled-components/updates/thank-you) y la desaparición del botón de donaciones.
+Sonaba a fin del soporte. No del todo inesperado. Algunos lo usaron, otros lo amaron. Yo solo lo toleré.
 
-## ¿Por qué murió?
+Sin anuncios rimbombantes ni despedidas grandilocuentes. Solo una nota y la desaparición del botón de donaciones.
+
+## ¿Por qué acabó en mantenimiento?
 
 - React cambió las reglas del juego y dejó a styled-components sin terreno donde jugar.
 - La moda `CSS-in-JS` se fue con la misma velocidad con la que llegó. Tailwind, PostCSS y los CSS modules dijeron "hola" con gran acogida.
@@ -56,6 +59,11 @@ Descansa tranquilo en `node_modules`. Te lo mereces (creo).
 
 ## ¿Y ahora qué?
 
-Si vas a empezar un proyecto nuevo, ni se te ocurra considerar styled-components. No está dormido, está fuera de combate.
+Para un proyecto nuevo sigo sin elegir styled-components: nunca me convenció, y eso no cambia porque haya versiones nuevas.
 
-Y si ya lo tienes en tu proyecto... es hora de ir planeando esa migración que llevas postergando desde 2017.
+Si ya lo tienes en tu proyecto, no hace falta que migres con prisas. Actualiza a la última 6.x y plantéate el cambio si tienes otros motivos.
+
+## Fuentes
+
+- [Thank you](https://opencollective.com/styled-components/updates/thank-you), la nota de Evan Jacobs del 17 de marzo de 2025 que anunció el modo mantenimiento.
+- [A Whole New World](https://opencollective.com/styled-components/updates/a-whole-new-world), del 27 de marzo de 2026, sobre el soporte para server components.
