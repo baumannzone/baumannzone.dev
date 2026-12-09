@@ -1,0 +1,216 @@
+---
+import DemoLayout from "../demo-layout.astro";
+---
+
+<DemoLayout name="every() y some() en una lista de tareas" tag="Pruébalo">
+  <div class="space-y-5" data-todo-demo>
+    <form class="flex gap-2" data-form>
+      <label class="sr-only" for="todo-demo-input">Nueva tarea</label>
+      <input
+        id="todo-demo-input"
+        data-input
+        type="text"
+        maxlength="40"
+        autocomplete="off"
+        placeholder="Nueva tarea"
+        class="min-w-0 flex-1 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:border-violet-500 focus:ring-violet-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
+      />
+      <button
+        type="submit"
+        class="rounded-md bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-violet-700"
+      >
+        Añadir
+      </button>
+    </form>
+
+    <ul class="m-0 min-h-[3rem] list-none space-y-2 p-0" data-list></ul>
+    <p class="m-0 text-sm text-gray-600 dark:text-gray-300" data-empty hidden>
+      La lista está vacía.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p
+        class="m-0 rounded-md px-3 py-2 text-sm font-semibold"
+        role="status"
+        data-banner
+      >
+      </p>
+      <button
+        type="button"
+        data-clear
+        class="rounded-md border border-violet-300 bg-white px-3 py-2 text-sm font-semibold text-violet-700 transition-colors hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-violet-400/40 dark:bg-gray-700 dark:text-violet-200 dark:hover:bg-gray-600"
+      >
+        Vaciar lista
+      </button>
+    </div>
+
+    <div
+      class="space-y-1 rounded-md bg-gray-800 px-4 py-3 font-mono text-xs text-gray-100"
+    >
+      <div class="flex flex-wrap items-baseline gap-x-2">
+        <code class="[overflow-wrap:anywhere]" data-code-every></code>
+        <span class="text-gray-400" aria-hidden="true">→</span>
+        <strong data-result-every></strong>
+      </div>
+      <div class="flex flex-wrap items-baseline gap-x-2">
+        <code class="[overflow-wrap:anywhere]">tasks.some((t) =&gt; t.done)</code>
+        <span class="text-gray-400" aria-hidden="true">→</span>
+        <strong data-result-some></strong>
+      </div>
+    </div>
+
+    <label
+      class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"
+    >
+      <input
+        type="checkbox"
+        data-require
+        class="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
+      />
+      Exigir que haya al menos una tarea
+    </label>
+  </div>
+</DemoLayout>
+
+<script>
+  const TONES = {
+    ok: ["bg-green-100", "text-green-800", "dark:bg-green-900/40", "dark:text-green-300"],
+    warn: ["bg-amber-100", "text-amber-800", "dark:bg-amber-900/40", "dark:text-amber-300"],
+    neutral: ["bg-gray-200", "text-gray-700", "dark:bg-gray-600", "dark:text-gray-100"],
+  };
+  const ALL_TONE_CLASSES = Object.values(TONES).flat();
+
+  const initTodoDemo = (root) => {
+    const form = root.querySelector("[data-form]");
+    const input = root.querySelector("[data-input]");
+    const list = root.querySelector("[data-list]");
+    const empty = root.querySelector("[data-empty]");
+    const banner = root.querySelector("[data-banner]");
+    const clearButton = root.querySelector("[data-clear]");
+    const requireTasks = root.querySelector("[data-require]");
+    const codeEvery = root.querySelector("[data-code-every]");
+    const resultEvery = root.querySelector("[data-result-every]");
+    const resultSome = root.querySelector("[data-result-some]");
+
+    let nextId = 4;
+    let tasks = [
+      { id: 1, text: "Escribir el post", done: true },
+      { id: 2, text: "Preparar la demo", done: true },
+      { id: 3, text: "Publicar", done: false },
+    ];
+
+    const setTone = (element, tone) => {
+      element.classList.remove(...ALL_TONE_CLASSES);
+      element.classList.add(...TONES[tone]);
+    };
+
+    const showResult = (element, value) => {
+      element.textContent = String(value);
+      // true on an empty list is the odd case: highlight it in amber.
+      const suspicious = value === true && tasks.length === 0;
+      element.className = suspicious
+        ? "text-amber-300"
+        : value
+          ? "text-green-400"
+          : "text-gray-400";
+    };
+
+    const updateResults = () => {
+      const mustHaveTasks = requireTasks.checked;
+      const pending = tasks.filter((t) => !t.done).length;
+      const allDone = (!mustHaveTasks || tasks.length > 0) && tasks.every((t) => t.done);
+
+      codeEvery.textContent = mustHaveTasks
+        ? "tasks.length > 0 && tasks.every((t) => t.done)"
+        : "tasks.every((t) => t.done)";
+      showResult(resultEvery, allDone);
+      showResult(resultSome, tasks.some((t) => t.done));
+
+      if (allDone) {
+        banner.textContent = "¡Todo hecho! 🎉";
+        setTone(banner, tasks.length === 0 ? "warn" : "ok");
+      } else if (tasks.length === 0) {
+        banner.textContent = "Añade una tarea";
+        setTone(banner, "neutral");
+      } else {
+        banner.textContent =
+          pending === 1 ? "Queda 1 pendiente" : `Quedan ${pending} pendientes`;
+        setTone(banner, "neutral");
+      }
+    };
+
+    const createItem = (task) => {
+      const item = document.createElement("li");
+      item.className =
+        "flex items-center gap-3 rounded-md border border-gray-200 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-700";
+
+      const label = document.createElement("label");
+      label.className =
+        "flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm text-gray-800 dark:text-gray-100";
+
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.checked = task.done;
+      check.className =
+        "h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500";
+
+      const text = document.createElement("span");
+      text.className = "min-w-0 [overflow-wrap:anywhere]";
+      text.textContent = task.text;
+
+      const applyDone = () => text.classList.toggle("line-through", task.done);
+      applyDone();
+
+      check.addEventListener("change", () => {
+        task.done = check.checked;
+        applyDone();
+        updateResults();
+      });
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "✕";
+      remove.setAttribute("aria-label", `Eliminar la tarea: ${task.text}`);
+      remove.className =
+        "rounded px-2 py-1 text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-red-600 dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-red-300";
+      remove.addEventListener("click", () => {
+        tasks = tasks.filter((t) => t.id !== task.id);
+        renderList();
+        input.focus();
+      });
+
+      label.append(check, text);
+      item.append(label, remove);
+      return item;
+    };
+
+    const renderList = () => {
+      list.replaceChildren(...tasks.map(createItem));
+      empty.hidden = tasks.length > 0;
+      clearButton.disabled = tasks.length === 0;
+      updateResults();
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      tasks.push({ id: nextId++, text, done: false });
+      input.value = "";
+      renderList();
+      input.focus();
+    });
+
+    clearButton.addEventListener("click", () => {
+      tasks = [];
+      renderList();
+      input.focus();
+    });
+
+    requireTasks.addEventListener("change", updateResults);
+
+    renderList();
+  };
+
+  document.querySelectorAll("[data-todo-demo]").forEach(initTodoDemo);
+</script>

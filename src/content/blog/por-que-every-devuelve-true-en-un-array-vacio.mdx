@@ -1,0 +1,112 @@
+---
+title: "JavaScript WTF #1 · ¿Por qué every() devuelve true en un array vacío?"
+description: "¿Cómo puede [].every(() => false) devolver true en JavaScript? Te explico la verdad vacía, su pareja some() y cuándo ese true se convierte en un bug."
+pubDate: 2026-11-27
+updatedDate: 2026-12-09
+intro: true
+tags: ["JavaScript", "JavaScript WTF"]
+ogImage: "https://baumannzone-dev-og.vercel.app/api/og?title=JavaScript%20WTF%20%231%20%C2%B7%20%C2%BFPor%20qu%C3%A9%20every()%20devuelve%20true%20en%20un%20array%20vac%C3%ADo%3F&tags=JavaScript,JavaScript%20WTF"
+relatedPosts:
+  - "nan-en-javascript-guia-rapida"
+  - "doble-igual-vs-triple-igual-en-javascript"
+---
+
+import TodoDemo from "../../components/demos-blog/por-que-every-devuelve-true-en-un-array-vacio/1.astro";
+
+`every()` devuelve `true` en un array vacío porque solo devuelve `false` cuando encuentra un elemento que no cumple la condición. Un array vacío no tiene elementos, así que nunca encuentra ninguno. Da igual que la función que le pases devuelva **siempre** `false`:
+
+```js
+[].every(() => false); // true 🤨
+```
+
+Tu función ni siquiera se ejecuta: si le pones un `console.log` dentro, la consola se queda vacía. Esto tiene nombre, verdad vacía, y más abajo te explico por qué tiene sentido.
+
+Pruébalo con una lista de tareas. El banner se pregunta si todas están hechas con `tasks.every((t) => t.done)`. Marca todas, bórralas una a una o pulsa "Vaciar lista":
+
+<TodoDemo />
+
+Con la lista vacía, el banner sigue diciendo "¡Todo hecho!" sin que hayas hecho nada.
+
+## ¿Cómo funciona `every()` por dentro?
+
+Esta es una versión simplificada:
+
+```js
+function every(array, predicate) {
+  for (const element of array) {
+    if (!predicate(element)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+```
+
+Con un array vacío, el bucle no da ni una vuelta. Nunca llega al `return false` y acaba en el `return true` del final.
+
+## Por qué tiene sentido: la verdad vacía
+
+Una frase del tipo "todas cumplen X" solo es falsa si existe al menos una que no cumple X. Si no hay ninguna, no existe ese contraejemplo y la frase es verdadera. Eso es la **verdad vacía**: cualquier "todos cumplen X" es verdadero cuando no hay ningún elemento.
+
+`some()` hace la pregunta contraria: "¿hay al menos una que cumpla X?". Para decir que sí, necesita encontrar una. Con un array vacío no la encuentra, así que devuelve `false`. Así se comportan los dos según las tareas que tengas:
+
+| Tareas | `.every((t) => t.done)` | `.some((t) => t.done)` |
+| --- | --- | --- |
+| Ninguna | `true` | `false` |
+| Una hecha | `true` | `true` |
+| Una hecha y una pendiente | `false` | `true` |
+| Solo una pendiente | `false` | `false` |
+
+## En Python y en Rust pasa lo mismo
+
+No es cosa de JavaScript. Python tiene la misma pareja, `all()` y `any()`, y con una lista vacía dan lo mismo que `every()` y `some()`:
+
+```python
+tasks = []
+
+all(t["done"] for t in tasks)  # True
+any(t["done"] for t in tasks)  # False
+```
+
+En Rust se llaman `Iterator::all()` e `Iterator::any()`:
+
+```rust
+struct Task {
+    done: bool,
+}
+
+let tasks: Vec<Task> = vec![];
+
+tasks.iter().all(|t| t.done); // true
+tasks.iter().any(|t| t.done); // false
+```
+
+En los tres, "todos" da verdadero con una colección vacía y "al menos uno" da falso.
+
+## ¿Cuándo es un bug?
+
+El banner de la demo es un bug: en una lista vacía no hay nada hecho, así que "todo hecho" no debería ser cierto. `every()` no comprueba que haya tareas, eso lo añades tú:
+
+```js
+const allDone = tasks.length > 0 && tasks.every((t) => t.done);
+```
+
+Marca la casilla "Exigir que haya al menos una tarea" en la demo y vacía la lista: el banner deja de decir "¡Todo hecho!".
+
+En otros casos el `true` es justo lo que necesitas. Un filtro que exige cumplir **todas** las condiciones activas, por ejemplo:
+
+```js
+const filters = []; // the user hasn't enabled any
+
+const visible = products.filter((product) =>
+  filters.every((matches) => matches(product))
+);
+```
+
+Sin filtros activos, `every()` deja pasar todos los productos, que es lo esperado. Con `some()`, es decir, con filtros del tipo "cualquiera de estos", una lista de filtros vacía no dejaría pasar ninguno.
+
+## Fuentes
+
+- Los algoritmos de [ECMAScript](/blog/motores-y-runtimes-de-javascript-la-diferencia-y-el-mapa-de-2026/#ecmascript-no-es-javascript-o-no-del-todo) para [`Array.prototype.every()`](https://tc39.es/ecma262/#sec-array.prototype.every) y [`Array.prototype.some()`](https://tc39.es/ecma262/#sec-array.prototype.some).
+- La documentación de [`all()` en Python](https://docs.python.org/3/library/functions.html#all) y de [`Iterator::all()` en Rust](https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.all).
