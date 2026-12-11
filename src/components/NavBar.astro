@@ -130,12 +130,16 @@ const links = [
   const mobileMenuButton = document.getElementById("mobile-menu-button");
   const mobileMenu = document.getElementById("mobile-menu");
 
+  let hideTimer: ReturnType<typeof setTimeout> | undefined;
+
   mobileMenuButton?.addEventListener("click", () => {
-    const isHidden = mobileMenu?.classList.contains("hidden");
     const isExpanded =
       mobileMenuButton?.getAttribute("aria-expanded") === "true";
 
-    if (isHidden && mobileMenu) {
+    // A pending hide from a previous close must not hide a reopened menu
+    clearTimeout(hideTimer);
+
+    if (!isExpanded && mobileMenu) {
       mobileMenu.classList.remove("hidden");
       // Force a reflow to ensure the transition works
       mobileMenu.offsetHeight;
@@ -148,7 +152,7 @@ const links = [
       mobileMenuButton?.setAttribute("aria-expanded", "false");
       mobileMenu?.setAttribute("aria-hidden", "true");
       // Wait for the transition to complete before hiding
-      setTimeout(() => {
+      hideTimer = setTimeout(() => {
         mobileMenu?.classList.add("hidden");
       }, 300);
     }
