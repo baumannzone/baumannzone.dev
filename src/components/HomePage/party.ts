@@ -27,6 +27,8 @@ export function createParty() {
   // Create an engine
   const engine = Engine.create({
     gravity: { x: 0, y: 1, scale: 0.001 },
+    // Logos at rest stop computing physics until something touches them
+    enableSleeping: true,
   });
 
   // Create a renderer
@@ -89,6 +91,25 @@ export function createParty() {
   // Run the renderer
   Render.run(render);
 
+  // Pause physics and drawing while the canvas is off screen; logos keep
+  // their place and carry on when it scrolls back into view
+  let running = true;
+  function setRunning(next: boolean) {
+    if (next === running) return;
+    running = next;
+    if (running) {
+      Runner.run(runner, engine);
+      Render.run(render);
+    } else {
+      Runner.stop(runner);
+      Render.stop(render);
+    }
+  }
+
+  new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting)).observe(
+    render.canvas,
+  );
+
   function createImageBody(x: number, y: number) {
     const isDarkMode = window.matchMedia(
       '(prefers-color-scheme: dark)',
@@ -120,6 +141,7 @@ export function createParty() {
 
   // Drops one logo at the center of the profile box
   return function dropLogo() {
+    setRunning(true);
     const parent = document.getElementById('parent-parent') as HTMLDivElement;
     const x = parent.clientWidth / 2;
     const y = 0; // Fixed y position at the top
