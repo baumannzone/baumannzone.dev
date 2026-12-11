@@ -167,7 +167,7 @@ const jsonLd = {
               </h2>
             </div>
 
-            <div class='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch mb-2'>
+            <div class='grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-6 mb-2'>
               {readSoftwareBooks.map((book, index) => (
                 <BookCard book={book} eager={index < 4} />
               ))}
@@ -187,7 +187,7 @@ const jsonLd = {
               </h2>
             </div>
 
-            <div class='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch mb-2'>
+            <div class='grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-6 mb-2'>
               {readGrowthBooks.map((book) => (
                 <BookCard book={book} />
               ))}
@@ -207,7 +207,7 @@ const jsonLd = {
               </h2>
             </div>
 
-            <div class='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch mb-2'>
+            <div class='grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-6 mb-2'>
               {readLiteratureBooks.map((book) => (
                 <BookCard book={book} />
               ))}
@@ -229,7 +229,7 @@ const jsonLd = {
               </h2>
             </div>
 
-            <div class='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch mb-2'>
+            <div class='grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-6 mb-2'>
               {pendingBooks.map((book) => (
                 <BookCard book={book} />
               ))}

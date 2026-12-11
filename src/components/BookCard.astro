@@ -47,8 +47,8 @@ function formatReadAtDate(readAt: { month?: number; year: number }): string {
 <article
   class='flex h-full flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200 transition-[box-shadow] duration-200 ease-[ease] hover:shadow-md hover:ring-zinc-300'
 >
-  <!-- Fixed-height shelf: each cover keeps its own shape and is never cropped -->
-  <div class='mb-4 flex h-64 items-end justify-center'>
+  <!-- Fixed-height shelf: each cover keeps its own shape and is never cropped; it shares the text's leading edge -->
+  <div class='mb-4 flex h-64 items-end justify-start'>
     <Image
       src={cover}
       alt={`Portada de ${book.title}`}
@@ -60,51 +60,55 @@ function formatReadAtDate(readAt: { month?: number; year: number }): string {
     />
   </div>
 
-  <div class='flex flex-1 flex-col space-y-2'>
-    <div class='text-sm text-zinc-500 font-medium'>
-      {authors.map((author, index) => (
-        <>
-          {index > 0 && ', '}
-          <span>{author}</span>
-        </>
-      ))}
+  <!-- Three groups (who/what, reading status, description): 4px inside a group, 12px between groups -->
+  <div class='flex flex-1 flex-col gap-3'>
+    <div class='space-y-1'>
+      <div class='text-sm text-zinc-500 font-medium'>
+        {authors.map((author, index) => (
+          <>
+            {index > 0 && ', '}
+            <span>{author}</span>
+          </>
+        ))}
+      </div>
+      <h3 class='text-lg font-semibold text-zinc-950 line-clamp-2'>
+        {book.title}
+      </h3>
     </div>
-    <h3 class='text-lg font-semibold text-zinc-950 line-clamp-2'>
-      {book.title}
-    </h3>
-    {book.status === 'reading' && (
-      <p class='text-sm font-medium text-violet-600'>Leyendo</p>
-    )}
-    {book.readAt && (
-      <p class='flex items-center gap-1.5 text-sm text-zinc-500'>
-        <svg
-          xmlns='http://www.w3.org/2000/svg'
-          fill='none'
-          viewBox='0 0 24 24'
-          stroke-width='1.5'
-          stroke='currentColor'
-          class='size-4 shrink-0'
-          aria-hidden='true'
-        >
-          <path
-            stroke-linecap='round'
-            stroke-linejoin='round'
-            d='M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25'
-          />
-        </svg>
-        Leído en {formatReadAtDate(book.readAt)}
-      </p>
-    )}
-    {book.description && (
-      <div class='text-sm text-zinc-600 line-clamp-3'>
-        {book.description}
+    {(book.status === 'reading' || book.readAt) && (
+      <div class='space-y-1'>
+        {book.status === 'reading' && (
+          <p class='text-sm font-medium text-violet-600'>Leyendo</p>
+        )}
+        {book.readAt && (
+          <p class='flex items-center gap-1.5 text-sm text-zinc-500'>
+            <svg
+              xmlns='http://www.w3.org/2000/svg'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke-width='1.5'
+              stroke='currentColor'
+              class='size-4 shrink-0'
+              aria-hidden='true'
+            >
+              <path
+                stroke-linecap='round'
+                stroke-linejoin='round'
+                d='M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25'
+              />
+            </svg>
+            Leído en {formatReadAtDate(book.readAt)}
+          </p>
+        )}
       </div>
     )}
-
-    <div class='flex-1' />
-
-    <div class='pt-2 mt-auto'>
-      {book.link && (
+    {book.description && (
+      <p class='text-sm text-zinc-600 line-clamp-3'>
+        {book.description}
+      </p>
+    )}
+    {book.link && (
+      <div class='mt-auto pt-1'>
         <a
           href={book.link}
           target='_blank'
@@ -119,7 +123,7 @@ function formatReadAtDate(readAt: { month?: number; year: number }): string {
             →
           </span>
         </a>
-      )}
-    </div>
+      </div>
+    )}
   </div>
 </article>
