@@ -59,7 +59,7 @@ function formatReadAtDate(readAt: { month?: number; year: number }): string {
         />
         {book.readAt && (
           <div
-            class='flex opacity-0 absolute bottom-2 right-2 bg-zinc-100 text-violet-300 text-xs px-2 py-1 rounded-md group-hover:opacity-100 transition-opacity duration-150'
+            class='flex [@media(hover:hover)_and_(pointer:fine)]:opacity-0 absolute bottom-2 right-2 bg-zinc-100 text-violet-300 text-xs px-2 py-1 rounded-md group-hover:opacity-100 transition-opacity duration-150'
             title={`Fecha de lectura: ${formatReadAtDate(book.readAt)}`}
           >
             <svg
