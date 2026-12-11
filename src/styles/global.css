@@ -150,3 +150,11 @@
 @view-transition {
   navigation: auto;
 }
+
+/* Reduced motion: shared elements stop flying across the page, the crossfade stays.
+   Only the name: old/new inherit the group's duration, so `animation: none` would kill the fade too */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-name: none;
+  }
+}
