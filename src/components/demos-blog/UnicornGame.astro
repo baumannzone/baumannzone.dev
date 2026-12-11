@@ -130,6 +130,61 @@
     );
   }
 
+  /* Esquinas redondeadas donde se soporte shape(); si no, se quedan los polígonos */
+  @supports (clip-path: shape(from 0 0, line to 100% 0)) {
+    .dungeon-wall-left {
+      clip-path: shape(
+        from 0% 0%,
+        line to 40% 0%,
+        line to 35.81% 12.57%,
+        curve to 37.98% 17.33% with 35% 15%,
+        line to 64.02% 37.67%,
+        curve to 57.25% 39.46% with 67% 40%,
+        line to 40.75% 38.54%,
+        curve to 31% 40.44% with 31% 38%,
+        line to 31% 56.56%,
+        curve to 37.11% 60.93% with 31% 59%,
+        line to 62.89% 69.07%,
+        curve to 69.41% 73.43% with 69% 71%,
+        line to 69.59% 74.57%,
+        curve to 60.14% 77.41% with 70% 77%,
+        line to 31.86% 78.59%,
+        curve to 22% 81.44% with 22% 79%,
+        line to 22% 83.56%,
+        curve to 24.99% 88.33% with 22% 86%,
+        line to 40% 100%,
+        line to 0% 100%,
+        close
+      );
+    }
+
+    .dungeon-wall-right {
+      clip-path: shape(
+        from 60% 0%,
+        line to 100% 0%,
+        line to 100% 100%,
+        line to 64% 100%,
+        line to 39.51% 88.18%,
+        curve to 44.81% 85.53% with 35% 86%,
+        line to 67.19% 84.47%,
+        curve to 77% 81.56% with 77% 84%,
+        line to 77% 67.44%,
+        curve to 70.87% 63.07% with 77% 65%,
+        line to 48.13% 55.93%,
+        curve to 41.39% 51.57% with 42% 54%,
+        line to 40.61% 48.43%,
+        curve to 49.84% 46.44% with 40% 46%,
+        line to 75.16% 47.56%,
+        curve to 85% 45.56% with 85% 48%,
+        line to 85% 44.44%,
+        curve to 81.94% 39.68% with 85% 42%,
+        line to 51.06% 16.32%,
+        curve to 50.04% 11.61% with 48% 14%,
+        close
+      );
+    }
+  }
+
   .dungeon-wall-left:hover ~ .n00b,
   .dungeon-wall-right:hover ~ .n00b,
   .n00b:hover {
