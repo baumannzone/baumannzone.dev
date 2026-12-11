@@ -47,8 +47,8 @@ function formatReadAtDate(readAt: { month?: number; year: number }): string {
 <article
   class='flex h-full flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200 transition-[box-shadow] duration-200 ease-[ease] hover:shadow-md hover:ring-zinc-300'
 >
-  <!-- Fixed-height shelf: each cover keeps its own shape and is never cropped; it shares the text's leading edge -->
-  <div class='mb-4 flex h-64 items-end justify-start'>
+  <!-- Fixed-height shelf: each cover keeps its own shape and is never cropped -->
+  <div class='mb-4 flex h-64 items-end justify-center'>
     <Image
       src={cover}
       alt={`Portada de ${book.title}`}
@@ -113,7 +113,7 @@ function formatReadAtDate(readAt: { month?: number; year: number }): string {
           href={book.link}
           target='_blank'
           rel={isAffiliateLink ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
-          class='inline-flex items-center text-sm font-medium text-violet-600 hover:text-white transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:active:scale-[0.97] border border-violet-500 rounded-md px-3 py-2 hover:bg-violet-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2'
+          class='flex w-full items-center justify-center text-sm font-medium text-violet-600 hover:text-white transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:active:scale-[0.97] border border-violet-500 rounded-md px-3 py-2 hover:bg-violet-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2'
         >
           {book.link.includes('github')
             ? 'Ver en GitHub'
