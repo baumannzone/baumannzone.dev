@@ -37,5 +37,6 @@ export const SITE_OWNER = {
     twitch: "https://www.twitch.tv/baumannzone",
     platzi: "https://platzi.com/profes/baumannzone/",
     tiktok: "https://www.tiktok.com/@baumannzone",
+    google: "https://profile.google/@baumannzone",
   },
 };
