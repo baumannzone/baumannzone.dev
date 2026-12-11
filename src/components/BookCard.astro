@@ -32,100 +32,94 @@ if (!cover) {
   throw new Error(`No se encuentra la portada de "${book.title}": ${book.image}`);
 }
 
-// Function to format readAt date
+const MONTHS = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+// "marzo de 2023", or just "2023" when the month is unknown
 function formatReadAtDate(readAt: { month?: number; year: number }): string {
-  if (readAt.month) {
-    const month = readAt.month.toString().padStart(2, '0');
-    return `${month}/${readAt.year}`;
-  }
-  return readAt.year.toString();
+  const month = readAt.month ? MONTHS[readAt.month - 1] : undefined;
+  return month ? `${month} de ${readAt.year}` : readAt.year.toString();
 }
 ---
 
 <article
-  class='block hover:bg-zinc-50 rounded-xl transition-colors duration-200 group focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2'
+  class='flex h-full flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200 transition-[box-shadow] duration-200 ease-[ease] hover:shadow-md hover:ring-zinc-300'
 >
-  <div class='rounded-xl border border-zinc-200 h-full hover:border-zinc-300 transition-colors'>
-    <div class='flex flex-col p-4 relative h-full'>
-      <div class='aspect-[3/4] w-full overflow-hidden rounded-lg bg-zinc-50 mb-4 relative max-w-48 mx-auto'>
-        <Image
-          src={cover}
-          alt={`Portada de ${book.title}`}
-          width={192}
-          widths={[192, 384]}
-          sizes='192px'
-          loading={eager ? 'eager' : 'lazy'}
-          class='h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-105'
-        />
-        {book.readAt && (
-          <div
-            class='flex [@media(hover:hover)_and_(pointer:fine)]:opacity-0 absolute bottom-2 right-2 bg-zinc-100 text-violet-300 text-xs px-2 py-1 rounded-md group-hover:opacity-100 transition-opacity duration-150'
-            title={`Fecha de lectura: ${formatReadAtDate(book.readAt)}`}
-          >
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              fill='none'
-              viewBox='0 0 24 24'
-              stroke-width='1.5'
-              stroke='currentColor'
-              class='size-4'
-              aria-label={`Leído en ${formatReadAtDate(book.readAt)}`}
-            >
-              <path
-                stroke-linecap='round'
-                stroke-linejoin='round'
-                d='M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25'
-              />
-            </svg>
-            <span class='ml-1'>{formatReadAtDate(book.readAt)}</span>
-          </div>
-        )}
-      </div>
+  <!-- Fixed-height shelf: each cover keeps its own shape and is never cropped -->
+  <div class='mb-4 flex h-64 items-end justify-center'>
+    <Image
+      src={cover}
+      alt={`Portada de ${book.title}`}
+      width={192}
+      widths={[192, 384]}
+      sizes='192px'
+      loading={eager ? 'eager' : 'lazy'}
+      class='h-auto max-h-full w-auto max-w-full rounded-md outline outline-1 -outline-offset-1 outline-black/10'
+    />
+  </div>
 
-      <div class='flex-1 flex flex-col space-y-2'>
-        <div
-          class='text-sm text-zinc-500 font-medium'
+  <div class='flex flex-1 flex-col space-y-2'>
+    <div class='text-sm text-zinc-500 font-medium'>
+      {authors.map((author, index) => (
+        <>
+          {index > 0 && ', '}
+          <span>{author}</span>
+        </>
+      ))}
+    </div>
+    <h3 class='text-lg font-semibold text-zinc-950 line-clamp-2'>
+      {book.title}
+    </h3>
+    {book.status === 'reading' && (
+      <p class='text-sm font-medium text-violet-600'>Leyendo</p>
+    )}
+    {book.readAt && (
+      <p class='flex items-center gap-1.5 text-sm text-zinc-500'>
+        <svg
+          xmlns='http://www.w3.org/2000/svg'
+          fill='none'
+          viewBox='0 0 24 24'
+          stroke-width='1.5'
+          stroke='currentColor'
+          class='size-4 shrink-0'
+          aria-hidden='true'
         >
-          {authors.map((author, index) => (
-            <>
-              {index > 0 && ', '}
-              <span>{author}</span>
-            </>
-          ))}
-        </div>
-        <h3 class='text-lg font-semibold text-zinc-950 line-clamp-2'>
-          {book.title}
-        </h3>
-        {book.status === 'reading' && (
-          <p class='text-sm font-medium text-violet-600'>Leyendo</p>
-        )}
-        {book.description && (
-          <div class='text-sm text-zinc-600 line-clamp-3'>
-            {book.description}
-          </div>
-        )}
-
-        <div class='flex-1' />
-
-        <div class='pt-2 mt-auto'>
-          {book.link && (
-            <a
-              href={book.link}
-              target='_blank'
-              rel={isAffiliateLink ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
-              class='inline-flex items-center text-sm font-medium text-violet-600 hover:text-white transition-colors border border-violet-500 rounded-md px-3 py-2 hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2'
-            >
-              {book.link.includes('github')
-                ? 'Ver en GitHub'
-                : 'Ver libro'}
-              <span class='sr-only'>: {book.title}</span>
-              <span aria-hidden='true' class='ml-1'>
-                →
-              </span>
-            </a>
-          )}
-        </div>
+          <path
+            stroke-linecap='round'
+            stroke-linejoin='round'
+            d='M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25'
+          />
+        </svg>
+        Leído en {formatReadAtDate(book.readAt)}
+      </p>
+    )}
+    {book.description && (
+      <div class='text-sm text-zinc-600 line-clamp-3'>
+        {book.description}
       </div>
+    )}
+
+    <div class='flex-1' />
+
+    <div class='pt-2 mt-auto'>
+      {book.link && (
+        <a
+          href={book.link}
+          target='_blank'
+          rel={isAffiliateLink ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+          class='inline-flex items-center text-sm font-medium text-violet-600 hover:text-white transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:active:scale-[0.97] border border-violet-500 rounded-md px-3 py-2 hover:bg-violet-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2'
+        >
+          {book.link.includes('github')
+            ? 'Ver en GitHub'
+            : 'Ver libro'}
+          <span class='sr-only'>: {book.title}</span>
+          <span aria-hidden='true' class='ml-1'>
+            →
+          </span>
+        </a>
+      )}
     </div>
   </div>
 </article>
