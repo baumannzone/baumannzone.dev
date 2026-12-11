@@ -14,13 +14,22 @@ type Book = {
 const literatureBooks: Book[] = [
   // 2026
   {
+    title: "El secreto de la asistenta",
+    author: "Freida McFadden",
+    description: "La asistenta - Libro 2",
+    image: "el-secreto-de-la-asistenta.jpg",
+    category: "literature",
+    status: "reading",
+  },
+  {
     title: "La asistenta",
     author: "Freida McFadden",
     description: "",
     image: "la-asistenta.jpg",
     link: "https://link.amazon/B0hm6LCaV",
     category: "literature",
-    status: "reading",
+    status: "read",
+    readAt: { month: 12, year: 2026 },
   },
   {
     title: "Roma soy yo",
