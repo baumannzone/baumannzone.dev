@@ -116,6 +116,7 @@
   width: 100%;
   display: block;
   position: absolute;
+  background-color: currentColor;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -127,7 +128,6 @@
 .underlined:hover:after,
 .underlined:focus:after,
 .active.underlined:after {
-  background-color: currentColor;
   transform: scaleX(1);
 }
 
