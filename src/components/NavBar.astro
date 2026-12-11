@@ -106,7 +106,7 @@ const links = [
   </div>
 
   <div
-    class="hidden sm:hidden overflow-hidden transition-all duration-300 ease-in-out h-0 border-t border-gray-200/50"
+    class="hidden sm:hidden overflow-hidden transition-[height] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] h-0 border-t border-gray-200/50"
     id="mobile-menu"
     aria-hidden="true"
   >
@@ -154,7 +154,7 @@ const links = [
       // Wait for the transition to complete before hiding
       hideTimer = setTimeout(() => {
         mobileMenu?.classList.add("hidden");
-      }, 300);
+      }, 200);
     }
   });
 
