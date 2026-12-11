@@ -130,7 +130,7 @@ const { totalPosts } = Astro.props;
             <dd
               class='mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl'
             >
-              <span id='totalPosts' data-value={totalPosts}>{totalPosts}</span>
+              <span id='totalPosts' data-value={totalPosts}>{totalPosts.toLocaleString('es-ES')}</span>
               <a
                 href='/blog/'
                 class='mt-3 flex w-fit text-sm font-medium text-violet-700 underline decoration-violet-300 underline-offset-4 hover:text-violet-900 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600'
@@ -145,7 +145,7 @@ const { totalPosts } = Astro.props;
             <dd
               class='mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl'
             >
-              <span id='totalRepos' data-value={githubPublicRepos}>{githubPublicRepos}</span>
+              <span id='totalRepos' data-value={githubPublicRepos}>{githubPublicRepos.toLocaleString('es-ES')}</span>
               <a
                 href='https://github.com/baumannzone'
                 target='_blank'
@@ -162,7 +162,7 @@ const { totalPosts } = Astro.props;
             <dd
               class='mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl'
             >
-              <span id='totalTalks' data-value={totalTalks}>{totalTalks}</span>
+              <span id='totalTalks' data-value={totalTalks}>{totalTalks.toLocaleString('es-ES')}</span>
               <a
                 href='/talks/'
                 class='mt-3 flex w-fit text-sm font-medium text-violet-700 underline decoration-violet-300 underline-offset-4 hover:text-violet-900 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600'
@@ -174,7 +174,7 @@ const { totalPosts } = Astro.props;
             <dt class='text-sm leading-5 text-gray-600'>Cafés desde 2015</dt>
             <dd class='mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl'>
               ± <span id='totalCoffees' data-value={totalCoffees}
-                >{totalCoffees}</span
+                >{totalCoffees.toLocaleString('es-ES')}</span
               >
               <p class='mt-3 text-xs leading-5 text-gray-500'>
                 Estimación no auditada por la NASA.
@@ -205,8 +205,9 @@ const { totalPosts } = Astro.props;
   // Animate numbers when they are visible
   // -------------------------------------
 
+  // Strong ease-out (quartic): counts fast, then settles on the final value
   function easeOut(t) {
-    return t * (2 - t); // Function to apply an ease-out effect
+    return 1 - Math.pow(1 - t, 4);
   }
 
   function animateValue(id, start, end, duration) {
@@ -221,7 +222,8 @@ const { totalPosts } = Astro.props;
       const progress = Math.min(elapsed / duration, 1); // Ensure that the progress is between 0 and 1
       const easeProgress = easeOut(progress); // Apply the ease-out function to the progress
       const value = Math.floor(start + range * easeProgress); // Calculate the current value
-      obj.textContent = value.toLocaleString();
+      // Same locale as the server-rendered value, so the final text matches it
+      obj.textContent = value.toLocaleString('es-ES');
 
       if (now < endTime) {
         requestAnimationFrame(run);
@@ -238,7 +240,7 @@ const { totalPosts } = Astro.props;
           const targetId = entry.target.id;
           const targetValue = Number(entry.target.dataset.value);
 
-          animateValue(targetId, 0, targetValue, 1500);
+          animateValue(targetId, 0, targetValue, 800);
           observer.unobserve(entry.target);
         }
       });
@@ -252,6 +254,9 @@ const { totalPosts } = Astro.props;
       observerCallback,
       observerOptions,
     );
+
+    // With reduced motion, keep the server-rendered final values
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     // The Strava stat only renders when there is data, so skip missing ids.
     [
