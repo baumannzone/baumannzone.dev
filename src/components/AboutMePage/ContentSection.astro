@@ -128,11 +128,9 @@ const { totalPosts } = Astro.props;
               Artículos publicados
             </dt>
             <dd
-              id='totalPosts'
-              data-value={totalPosts}
               class='mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl'
             >
-              {totalPosts}
+              <span id='totalPosts' data-value={totalPosts}>{totalPosts}</span>
               <a
                 href='/blog/'
                 class='mt-3 flex w-fit text-sm font-medium text-violet-700 underline decoration-violet-300 underline-offset-4 hover:text-violet-900 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600'
@@ -145,11 +143,9 @@ const { totalPosts } = Astro.props;
               Repositorios públicos
             </dt>
             <dd
-              id='totalRepos'
-              data-value={githubPublicRepos}
               class='mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl'
             >
-              {githubPublicRepos}
+              <span id='totalRepos' data-value={githubPublicRepos}>{githubPublicRepos}</span>
               <a
                 href='https://github.com/baumannzone'
                 target='_blank'
@@ -164,11 +160,9 @@ const { totalPosts } = Astro.props;
               Charlas y conferencias
             </dt>
             <dd
-              id='totalTalks'
-              data-value={totalTalks}
               class='mt-2 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl'
             >
-              {totalTalks}
+              <span id='totalTalks' data-value={totalTalks}>{totalTalks}</span>
               <a
                 href='/talks/'
                 class='mt-3 flex w-fit text-sm font-medium text-violet-700 underline decoration-violet-300 underline-offset-4 hover:text-violet-900 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600'
@@ -227,7 +221,7 @@ const { totalPosts } = Astro.props;
       const progress = Math.min(elapsed / duration, 1); // Ensure that the progress is between 0 and 1
       const easeProgress = easeOut(progress); // Apply the ease-out function to the progress
       const value = Math.floor(start + range * easeProgress); // Calculate the current value
-      obj.innerHTML = value.toLocaleString();
+      obj.textContent = value.toLocaleString();
 
       if (now < endTime) {
         requestAnimationFrame(run);
