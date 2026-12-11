@@ -68,7 +68,7 @@ const setupGroups = GROUPS.map((group) => ({
       >
         <svg
           aria-hidden="true"
-          class="size-4"
+          class="size-4 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -204,10 +204,13 @@ const setupGroups = GROUPS.map((group) => ({
   const button = document.getElementById("setup-shuffle");
   const items = [...list.children];
   let current = [];
+  let leaving = false;
+  let turns = 0;
 
   const icon = button.querySelector("svg");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const STAGGER = 60;
+  const STAGGER = 40;
+  const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 
   // Pick VISIBLE_COUNT random items, avoiding the ones on screen when there
   // are enough left to choose from.
@@ -227,51 +230,48 @@ const setupGroups = GROUPS.map((group) => ({
     current = picked;
   };
 
-  // The old cards drop out together, the new ones rise in one after another.
-  const animate = (cards, keyframes, options) =>
-    Promise.all(
-      cards.map(
-        (card, i) =>
-          card.animate(keyframes, {
-            fill: "both",
-            delay: i * STAGGER,
-            ...options,
-          }).finished,
-      ),
-    );
-
   const shuffle = async () => {
+    if (leaving) return; // three new cards are already on their way
     const picked = pick();
     if (reducedMotion.matches) return show(picked);
 
-    button.disabled = true;
-    icon.animate([{ transform: "rotate(0)" }, { transform: "rotate(360deg)" }], {
-      duration: 500,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    leaving = true;
+    icon.style.transform = `rotate(${++turns * 360}deg)`;
+
+    // The old cards drop out together, from wherever they are: a fast click
+    // can catch them while they are still coming in.
+    const exits = current.map((card) => {
+      const { opacity, transform } = getComputedStyle(card);
+      card.getAnimations().forEach((a) => a.cancel());
+      return card.animate(
+        [
+          { opacity, transform },
+          { opacity: 0, transform: "translateY(8px) scale(0.97)" },
+        ],
+        { duration: 120, easing: EASE_OUT, fill: "forwards" },
+      );
     });
+    await Promise.all(exits.map((exit) => exit.finished));
+    exits.forEach((exit) => exit.cancel());
 
-    const outgoing = current;
-    await animate(
-      outgoing,
-      [
-        { opacity: 1, transform: "translateY(0) scale(1)" },
-        { opacity: 0, transform: "translateY(8px) scale(0.97)" },
-      ],
-      { duration: 120, delay: 0, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-    );
-    outgoing.forEach((card) => card.getAnimations().forEach((a) => a.cancel()));
-
+    // The new ones rise in one after another. Not awaited, so the next click
+    // can interrupt them.
     show(picked);
-    await animate(
-      picked,
-      [
-        { opacity: 0, transform: "translateY(16px) scale(0.97)" },
-        { opacity: 1, transform: "translateY(0) scale(1)" },
-      ],
-      { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    picked.forEach((card, i) =>
+      card.animate(
+        [
+          { opacity: 0, transform: "translateY(16px) scale(0.97)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" },
+        ],
+        {
+          duration: 250,
+          delay: i * STAGGER,
+          easing: EASE_OUT,
+          fill: "backwards",
+        },
+      ),
     );
-    picked.forEach((card) => card.getAnimations().forEach((a) => a.cancel()));
-    button.disabled = false;
+    leaving = false;
   };
 
   show(pick());
