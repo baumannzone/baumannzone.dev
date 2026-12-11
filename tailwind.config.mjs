@@ -6,7 +6,12 @@ export default {
     hoverOnlyWhenSupported: true,
   },
   theme: {
-    extend: {},
+    extend: {
+      transitionTimingFunction: {
+        // Strong ease-out: starts fast and settles gently (the default curve is too weak)
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
+      },
+    },
   },
   plugins: [require('@tailwindcss/typography')],
 };
