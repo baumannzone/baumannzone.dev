@@ -227,7 +227,7 @@ const setupGroups = GROUPS.map((group) => ({
     current = picked;
   };
 
-  // Each card in turn: the old ones drop out, the new ones rise in.
+  // The old cards drop out together, the new ones rise in one after another.
   const animate = (cards, keyframes, options) =>
     Promise.all(
       cards.map(
@@ -257,7 +257,7 @@ const setupGroups = GROUPS.map((group) => ({
         { opacity: 1, transform: "translateY(0) scale(1)" },
         { opacity: 0, transform: "translateY(8px) scale(0.97)" },
       ],
-      { duration: 160, easing: "ease-in" },
+      { duration: 120, delay: 0, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
     );
     outgoing.forEach((card) => card.getAnimations().forEach((a) => a.cancel()));
 
